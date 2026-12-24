@@ -2,25 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Website That Refuses to Celebrate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Family ❤️🎄 (247 unread)</title>
   <style>
     :root {
-      --bg: #e8e8e6;
-      --surface: #f4f4f2;
-      --text: #222220;
-      --muted: #6e6e6a;
-      --border: #d0d0cc;
-      --accent-red: #b83b3b;
-      --accent-green: #2d6a4f;
-      --festive-mix: 0%;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-      --radius: 14px;
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-festive: 'Mountains of Christmas', 'Instrument Serif', Georgia, serif;
+      --outer-bg: #e7e2d9;
+      --chat-bg: #f5f1e8;
+      --header-bg: #1c4b3a;
+      --header-text: #ffffff;
+      --header-sub: rgba(255, 255, 255, 0.78);
+      --festive-red: #b93838;
+      --festive-red-soft: #f9e6e6;
+      --festive-green: #1f5c45;
+      --festive-green-soft: #e2f0e8;
+      --gold: #c99228;
+      --bubble-in: #ffffff;
+      --bubble-out: #e0efe6;
+      --bubble-border: #e3ddd1;
+      --system-bg: #e6dfd1;
+      --system-text: #595247;
+      --ink: #24211c;
+      --muted: #6c655a;
+      --reply-bg: #faf8f4;
+      --border: #ddd6c9;
+      --bat-color: #6ee7a8;
+      --radius-lg: 16px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
     }
 
     * {
@@ -32,1003 +41,1864 @@
     html, body {
       height: 100%;
       font-family: var(--font-sans);
-      background: url('background.jpg') center/cover no-repeat fixed;
-      background-color: var(--bg);
-      color: var(--text);
-      transition: background-color 0.8s ease, color 0.5s ease;
+      background-color: var(--outer-bg);
+      color: var(--ink);
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    body.dark-mode {
-      background: #0e0e0e;
-      color: #e5e5e2;
-    }
-
-    body.finale-mode {
-      background: linear-gradient(rgba(27, 67, 50, 0.35), rgba(127, 29, 29, 0.35)), url('background.jpg') center/cover no-repeat fixed;
-      color: #fffdf7;
-    }
-
-    /* Subtle festive tint progression */
+    /* Subtle festive wallpaper outside phone frame on desktop */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 85% 15%, rgba(184, 59, 59, 0.08), transparent 45%),
-                  radial-gradient(circle at 15% 85%, rgba(45, 106, 79, 0.08), transparent 45%);
-      opacity: var(--festive-opacity, 0);
-      transition: opacity 0.8s ease;
+      background-image:
+        radial-gradient(rgba(185, 56, 56, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(31, 92, 69, 0.08) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
       z-index: 0;
     }
 
-    .app {
+    /* App Shell */
+    .app-shell {
       position: relative;
       z-index: 1;
-      min-height: 100dvh;
-      max-width: 520px;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
       margin: 0 auto;
-      padding: 20px 18px 32px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    /* Mood Meter */
-    .mood-bar-wrap {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      transition: background-color 0.6s ease, border-color 0.6s ease;
-    }
-
-    body.dark-mode .mood-bar-wrap {
-      background: #1a1a1a;
-      border-color: #2c2c2c;
-    }
-
-    body.finale-mode .mood-bar-wrap {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(8px);
-    }
-
-    .mood-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    body.finale-mode .mood-header {
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .mood-label {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    body.dark-mode .mood-label { color: #f0f0ec; }
-    body.finale-mode .mood-label { color: #fde68a; }
-
-    .mood-track {
-      width: 100%;
-      height: 8px;
-      background: #dcdcd8;
-      border-radius: 999px;
+      background-color: var(--chat-bg);
+      box-shadow: 0 12px 42px rgba(28, 36, 30, 0.14);
       overflow: hidden;
     }
 
-    body.dark-mode .mood-track { background: #2c2c2c; }
-    body.finale-mode .mood-track { background: rgba(255, 255, 255, 0.2); }
-
-    .mood-fill {
-      height: 100%;
-      width: 12%;
-      background: #6e6e6a;
-      border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease;
-    }
-
-    /* Main Stage */
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 12px 0;
-    }
-
-    /* Grump Mascot */
-    .grump-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      user-select: none;
-    }
-
-    .santa-hat {
-      position: relative;
-      width: 68px;
-      height: 44px;
-      margin-bottom: -14px;
-      z-index: 2;
-      transform: rotate(-14deg) translateX(-6px);
-      transition: transform 0.5s ease;
-    }
-
-    .hat-cone {
-      width: 0;
-      height: 0;
-      border-left: 30px solid transparent;
-      border-right: 30px solid transparent;
-      border-bottom: 40px solid #8c8c88;
-      margin: 0 auto;
-      transition: border-bottom-color 0.6s ease;
-    }
-
-    .hat-brim {
-      width: 68px;
-      height: 12px;
-      background: #d8d8d4;
-      border-radius: 999px;
-      margin-top: -4px;
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .hat-pom {
-      width: 14px;
-      height: 14px;
-      background: #d8d8d4;
-      border-radius: 50%;
-      position: absolute;
-      top: -4px;
-      left: 4px;
-      border: 1px solid rgba(0,0,0,0.08);
-    }
-
-    .grump-face {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: #d8d8d4;
-      border: 2px solid #b5b5b0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.1rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, background-color 0.6s ease, border-color 0.6s ease;
-    }
-
-    .grump-face.shake {
-      animation: grumpShake 0.35s ease;
-    }
-
-    @keyframes grumpShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px) rotate(-3deg); }
-      75% { transform: translateX(6px) rotate(3deg); }
-    }
-
-    /* Speech Bubble */
-    .bubble {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      max-width: 100%;
-      width: 100%;
-      text-align: center;
-      box-shadow: var(--shadow);
-      font-size: 1.05rem;
-      line-height: 1.5;
-      transition: background-color 0.5s ease, border-color 0.5s ease;
-    }
-
-    body.dark-mode .bubble {
-      background: #1a1a1a;
-      border-color: #2c2c2c;
-    }
-
-    body.finale-mode .bubble {
-      background: rgba(255, 255, 255, 0.95);
-      color: #1f2937;
-      border-color: transparent;
-    }
-
-    .bubble::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%) rotate(45deg);
-      width: 14px;
-      height: 14px;
-      background: inherit;
-      border-left: 1px solid var(--border);
-      border-top: 1px solid var(--border);
-    }
-
-    body.dark-mode .bubble::before {
-      border-color: #2c2c2c;
-    }
-
-    body.finale-mode .bubble::before {
-      border-color: transparent;
-    }
-
-    .idle-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      min-height: 1.2em;
-      text-align: center;
-      font-style: italic;
-    }
-
-    body.finale-mode .idle-note {
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* Interactive Area */
-    .controls {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 500;
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      touch-action: manipulation;
-    }
-
-    button:hover {
-      background: #f9f9f7;
-      border-color: #b0b0aa;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    button.primary {
-      background: #2b2b28;
-      color: #ffffff;
-      border-color: #2b2b28;
-    }
-
-    button.primary:hover {
-      background: #3d3d39;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
-    }
-
-    /* Screen 2: Politeness Slider */
-    .slider-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .slider-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-green);
-      height: 8px;
-      cursor: pointer;
-    }
-
-    /* Screen 3: Fake 404 */
-    .fake-404 {
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .fake-404 h1 {
-      font-size: 3.2rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: #8c8c88;
-    }
-
-    .peeking-hat {
-      position: fixed;
-      bottom: -8px;
-      right: 14px;
-      font-size: 2.2rem;
-      cursor: pointer;
-      transform: rotate(-22deg);
-      opacity: 0.75;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      z-index: 30;
-      user-select: none;
-      padding: 8px;
-    }
-
-    .peeking-hat:hover {
-      transform: rotate(-10deg) translateY(-4px);
-      opacity: 1;
-    }
-
-    /* Screen 4: Lights Off Torch */
-    .torch-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      background: radial-gradient(circle 110px at var(--tx, 50%) var(--ty, 50%), transparent 0%, rgba(10, 10, 10, 0.97) 100%);
-    }
-
-    .light-switch {
-      position: fixed;
-      z-index: 15;
-      background: #222220;
-      color: #d8d8d4;
-      border: 1px solid #444;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Screen 5: Apology Word Puzzle */
-    .word-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .word-chip {
-      padding: 8px 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.92rem;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .word-chip:hover {
-      background: #f0f0ec;
-    }
-
-    .sentence-slot {
-      width: 100%;
-      min-height: 52px;
-      background: #ffffff;
-      border: 1.5px dashed #b5b5b0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    /* Screen 7: Tiny Greeting */
-    .tiny-greeting {
-      font-size: 0.72rem;
-      color: #8c8c88;
-      letter-spacing: 0.02em;
-      margin: 6px 0;
-    }
-
-    /* Screen 8: Finale */
-    .finale-title {
-      font-family: var(--font-festive);
-      font-size: clamp(2.1rem, 7vw, 3rem);
-      color: #fde68a;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-      line-height: 1.15;
-    }
-
-    .stats-card {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      padding: 14px 18px;
-      width: 100%;
-      text-align: center;
-      font-size: 0.92rem;
-      backdrop-filter: blur(6px);
-    }
-
-    /* Snowflakes */
-    .snow-container {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 1rem;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(360deg);
+    @media (min-width: 540px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .app-shell {
+        height: min(840px, calc(100dvh - 32px));
+        border-radius: 22px;
+        border: 1px solid rgba(28, 75, 58, 0.16);
       }
     }
 
-    /* Footer & Skip */
-    .footer-note {
-      text-align: center;
-      font-size: 0.75rem;
+    /* Header */
+    .chat-header {
+      flex-shrink: 0;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      border-bottom: 3px solid var(--festive-red);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .group-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #b93838, #8c2222);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .group-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .unread-badge {
+      flex-shrink: 0;
+      background: var(--festive-red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .unread-badge.bump {
+      transform: scale(1.16);
+    }
+
+    .member-list {
+      font-size: 0.73rem;
+      color: var(--header-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* Battery Rage Meter */
+    .battery-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      padding-left: 4px;
+    }
+
+    .battery-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .battery-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .battery-icon {
+      width: 26px;
+      height: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 3px;
+      padding: 1.5px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .battery-icon::after {
+      content: "";
+      position: absolute;
+      right: -3.5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 0 1.5px 1.5px 0;
+    }
+
+    .battery-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 1px;
+      background: var(--bat-color);
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .battery-label {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Progress Strip (subtle step indicator) */
+    .step-strip {
+      flex-shrink: 0;
+      height: 3px;
+      background: #dfd8ca;
+      position: relative;
+      z-index: 9;
+    }
+
+    .step-strip-fill {
+      height: 100%;
+      width: 11%;
+      background: linear-gradient(90deg, var(--festive-green), var(--festive-red));
+      transition: width 0.4s ease;
+    }
+
+    /* Chat Area */
+    .chat-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+      position: relative;
+      background-image:
+        radial-gradient(rgba(31, 92, 69, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(185, 56, 56, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .date-pill {
+      align-self: center;
+      font-size: 0.7rem;
+      font-weight: 600;
       color: var(--muted);
-      opacity: 0.75;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
     }
 
-    body.finale-mode .footer-note {
-      color: rgba(255, 255, 255, 0.7);
+    .sys-msg {
+      align-self: center;
+      max-width: 92%;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.38;
+      color: var(--system-text);
+      background: var(--system-bg);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      animation: msgIn 0.25s ease;
     }
 
-    .skip-corner {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 64px;
-      height: 64px;
-      z-index: 40;
-      background: transparent;
+    .sys-msg.alert {
+      background: var(--festive-red-soft);
+      color: #822222;
+      border-color: rgba(185, 56, 56, 0.22);
+      font-weight: 600;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+      animation: msgIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .msg-row.in {
+      align-self: flex-start;
+    }
+
+    .msg-row.out {
+      align-self: flex-end;
+    }
+
+    .msg-row.center-card {
+      align-self: center;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bubble {
+      padding: 8px 11px 7px;
+      border-radius: var(--radius-lg);
+      font-size: 0.92rem;
+      line-height: 1.42;
+      position: relative;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      box-shadow: 0 1px 2px rgba(24, 20, 15, 0.06);
+    }
+
+    .msg-row.in .bubble {
+      background: var(--bubble-in);
+      border: 1px solid var(--bubble-border);
+      border-top-left-radius: var(--radius-sm);
+    }
+
+    .msg-row.out .bubble {
+      background: var(--bubble-out);
+      border: 1px solid #c6ddd0;
+      border-top-right-radius: var(--radius-sm);
+    }
+
+    .sender-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .msg-time {
+      display: block;
+      text-align: right;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1;
+    }
+
+    .fwd-tag {
+      font-size: 0.68rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Decorative CSS Emoji Mini-Banner inside forwards */
+    .fwd-art {
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: 1.55rem;
+      letter-spacing: 3px;
+      line-height: 1.25;
+      border: 1px dashed rgba(0, 0, 0, 0.12);
+    }
+
+    .art-flowers { background: linear-gradient(135deg, #fff1f2, #fef3c7); }
+    .art-health  { background: linear-gradient(135deg, #ecfdf5, #e0f2fe); }
+    .art-chain   { background: linear-gradient(135deg, #fef2f2, #ffedd5); }
+    .art-cake    { background: linear-gradient(135deg, #fdf4ff, #fef9c3); }
+    .art-joke    { background: linear-gradient(135deg, #fefce8, #f3e8ff); }
+    .art-star    { background: linear-gradient(135deg, #eff6ff, #f0fdf4); }
+
+    /* Highlighted greeting tease */
+    .tease-card {
+      background: linear-gradient(135deg, #fef9ec, #f9e6e6);
+      border: 1.5px solid var(--festive-red);
+      border-radius: 14px;
+      padding: 11px 13px;
+      text-align: center;
+    }
+
+    .tease-card strong {
+      color: var(--festive-red);
+      font-size: 0.96rem;
+    }
+
+    /* Typing Indicator */
+    .typing-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--bubble-in);
+      border: 1px solid var(--bubble-border);
+      padding: 8px 12px;
+      border-radius: 14px;
+      border-top-left-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      animation: msgIn 0.2s ease;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--festive-green);
+      opacity: 0.4;
+      animation: dotPulse 1.1s infinite ease-in-out;
+    }
+
+    .dots span:nth-child(2) { animation-delay: 0.18s; }
+    .dots span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.35; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Voice Note */
+    .voice-card {
+      background: #ffffff;
+      border: 1px solid var(--bubble-border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      min-width: min(290px, 78vw);
+    }
+
+    .voice-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       border: none;
-      box-shadow: none;
+      background: var(--festive-green);
+      color: #fff;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .voice-play-btn:active { transform: scale(0.94); }
+    .voice-play-btn:disabled { opacity: 0.72; cursor: default; }
+
+    .voice-track-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .voice-bar {
+      width: 100%;
+      height: 8px;
+      background: #e6e0d4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .voice-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--festive-green), #2f8564);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .voice-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .voice-caption {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #f6f2e9;
+      border-left: 3px solid var(--festive-red);
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: var(--ink);
+      min-height: 2.5em;
+    }
+
+    /* Giant Thumbs Up */
+    .giant-thumb {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      text-align: center;
+      padding: 4px 12px;
+    }
+
+    /* Greeting Photo Card (Blurry -> Crisp) */
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--bubble-border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      width: 100%;
+    }
+
+    .greeting-poster {
+      position: relative;
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      background: linear-gradient(155deg, #1b4b39 0%, #245e47 48%, #9e2d2d 100%);
+      color: #fffdf7;
+      overflow: hidden;
+      border: 2px solid rgba(201, 146, 40, 0.55);
+      transition: filter 0.7s ease, transform 0.6s ease;
+    }
+
+    .greeting-poster.blurry {
+      filter: blur(11px) saturate(0.65);
+      user-select: none;
+    }
+
+    .poster-emoji {
+      font-size: 2.3rem;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .poster-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 7vw, 2.2rem);
+      font-weight: 700;
+      color: #fde68a;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .poster-sub {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(255, 253, 247, 0.92);
+    }
+
+    .poster-overlay-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(28, 25, 21, 0.86);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .poster-wrap {
+      position: relative;
+    }
+
+    /* Storage Full Warning Banner */
+    .storage-box {
+      background: #fff5f5;
+      border: 1.5px solid var(--festive-red);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .storage-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--festive-red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .storage-bar {
+      width: 100%;
+      height: 8px;
+      background: #f0d7d7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .storage-bar-fill {
+      width: 99%;
+      height: 100%;
+      background: var(--festive-red);
+    }
+
+    /* Junk Cleaner List */
+    .cleanup-panel {
+      background: #fff;
+      border: 1px solid var(--bubble-border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .cleanup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #ede7db;
+    }
+
+    .junk-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: #faf8f3;
+      border: 1px solid #e6dfd2;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .junk-item.returned {
+      border-color: var(--festive-red);
+      background: #fff6f6;
+      animation: msgIn 0.25s ease;
+    }
+
+    .junk-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      width: 30px;
+      text-align: center;
+    }
+
+    .junk-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .junk-title {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .junk-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(185, 56, 56, 0.35);
+      background: #fff;
+      color: var(--festive-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn:active {
+      background: var(--festive-red-soft);
+      transform: scale(0.96);
+    }
+
+    /* Final End Card */
+    .end-card {
+      background: #fff;
+      border: 2px solid var(--festive-green);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(28, 75, 58, 0.12);
+      width: 100%;
+    }
+
+    .end-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--festive-green-soft);
+      color: var(--festive-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .end-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .end-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 4px;
+    }
+
+    .stat-box {
+      background: #f6f3ed;
+      border: 1px solid #e4ddd0;
+      border-radius: 11px;
+      padding: 10px 6px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--festive-red);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.67rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    /* Fixed Reply Bar */
+    .reply-bar {
+      flex-shrink: 0;
+      background: var(--reply-bg);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .reply-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      line-height: 1.2;
+      transition: transform 0.1s ease, background-color 0.18s ease, border-color 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
       cursor: default;
     }
-    .skip-corner:hover {
-      background: transparent;
+
+    .btn-green {
+      background: var(--festive-green);
+      border-color: var(--festive-green);
+      color: #fff;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: #184a37;
+    }
+
+    .btn-red {
+      background: var(--festive-red);
+      border-color: var(--festive-red);
+      color: #fff;
+    }
+
+    .btn-red:hover:not(:disabled) {
+      background: #9f2d2d;
+    }
+
+    .btn-soft {
+      background: var(--festive-green-soft);
+      border-color: #b7d6c5;
+      color: #164433;
+    }
+
+    .btn-choice {
+      flex: 1 1 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 10px 13px;
+      background: #fff;
+      border-color: #d7cfc0;
+    }
+
+    .btn-choice:hover:not(:disabled) {
+      background: #f4efe4;
+      border-color: var(--festive-green);
+    }
+
+    /* Decorative fake input row for chat realism */
+    .fake-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Gentle Snowfall Overlay */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      animation: snowfall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes snowfall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50dvh) translateX(14px) rotate(180deg); }
+      100% { transform: translateY(108dvh) translateX(-10px) rotate(360deg); }
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(36, 33, 28, 0.92);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      z-index: 25;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: msgIn 0.2s ease;
     }
   </style>
 </head>
 <body>
-  <button class="skip-corner" id="skipCorner" aria-label="Hidden skip corner"></button>
-  <div class="snow-container" id="snowContainer"></div>
+  <div class="app-shell" id="appShell">
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <main class="app">
-    <!-- Mood Meter -->
-    <section class="mood-bar-wrap" aria-label="Grump Mood Meter">
-      <div class="mood-header">
-        <span>Grump's Mood</span>
-        <span class="mood-label" id="moodLabel">Annoyed</span>
-      </div>
-      <div class="mood-track">
-        <div class="mood-fill" id="moodFill"></div>
-      </div>
-    </section>
-
-    <!-- Main Stage -->
-    <section class="stage">
-      <div class="grump-wrap" id="grumpWrap">
-        <div class="santa-hat" id="santaHat">
-          <div class="hat-pom"></div>
-          <div class="hat-cone" id="hatCone"></div>
-          <div class="hat-brim"></div>
+    <!-- Header -->
+    <header class="chat-header" id="chatHeader" title="Triple-tap to skip current step">
+      <div class="group-avatar" aria-hidden="true">🎄</div>
+      <div class="header-meta">
+        <div class="header-title-row">
+          <h1 class="group-name">My Family ❤️🎄</h1>
+          <span class="unread-badge" id="unreadBadge">247</span>
         </div>
-        <div class="grump-face" id="grumpFace" aria-live="polite">😒</div>
+        <p class="member-list">Grandma, Aunty, Uncle, Cousin, You, +18 others</p>
       </div>
-
-      <div class="bubble" id="speechBubble">
-        No.
+      <div class="battery-wrap" aria-label="Patience battery meter">
+        <div class="battery-row">
+          <span class="battery-pct" id="batteryPct">100%</span>
+          <div class="battery-icon">
+            <div class="battery-fill" id="batteryFill"></div>
+          </div>
+        </div>
+        <span class="battery-label">Rage Meter</span>
       </div>
+    </header>
 
-      <div class="idle-note" id="idleNote"></div>
+    <div class="step-strip" aria-hidden="true">
+      <div class="step-strip-fill" id="stepStripFill"></div>
+    </div>
 
-      <div class="controls" id="controls"></div>
-    </section>
+    <!-- Scrollable Chat Body -->
+    <main class="chat-body" id="chatBody" role="log" aria-live="polite"></main>
 
-    <footer class="footer-note" id="footerNote">
-      Clicks: <span id="clickCountDisplay">0</span> · Press <strong>S</strong> (or triple-tap top-right) to skip
+    <!-- Fixed Reply Bar -->
+    <footer class="reply-bar" id="replyBar">
+      <div class="reply-hint">
+        <span id="replyHintText">Christmas group chat · no escape</span>
+        <span id="skipHintText">Press S or 3× tap header to skip</span>
+      </div>
+      <div class="action-stack" id="actionStack"></div>
     </footer>
-  </main>
+  </div>
 
   <script>
     (function () {
-      const ORIGINAL_TITLE = "The Website That Refuses to Celebrate";
-      const AWAY_TITLE = "come back. actually, don't.";
+      const chatBody = document.getElementById("chatBody");
+      const actionStack = document.getElementById("actionStack");
+      const replyHintText = document.getElementById("replyHintText");
+      const unreadBadge = document.getElementById("unreadBadge");
+      const batteryPct = document.getElementById("batteryPct");
+      const batteryFill = document.getElementById("batteryFill");
+      const stepStripFill = document.getElementById("stepStripFill");
+      const chatHeader = document.getElementById("chatHeader");
+      const snowLayer = document.getElementById("snowLayer");
+      const appShell = document.getElementById("appShell");
 
-      let currentScreen = 0;
-      let totalClicks = 0;
-      let idleTimer = null;
-      let cornerTaps = 0;
-      let cornerTapTimer = null;
+      // State
+      let currentStep = 1;
+      let taps = 0;
+      let messagesSurvived = 0;
+      let battery = 100;
+      let unreadCount = 247;
+      let stepRunId = 0;
+      let activeTimers = [];
+      let activeIntervals = [];
+      let headerTapCount = 0;
+      let headerTapTimer = null;
+      let toastEl = null;
+      let toastTimer = null;
 
-      // Screen-specific states
-      let s1Clicks = 0;
-      let s2SlipInterval = null;
-      let s5Attempts = 0;
-      let s5Words = [];
-      let s6YesCount = 0;
-      let s6Swapped = false;
-
-      const moodStates = [
-        { label: "Annoyed", pct: 14, color: "#6e6e6a", face: "😒" },
-        { label: "Irritated", pct: 28, color: "#8c6d53", face: "😑" },
-        { label: "Suspicious", pct: 42, color: "#a35c44", face: "🤨" },
-        { label: "In the Dark", pct: 56, color: "#b83b3b", face: "😠" },
-        { label: "Judgmental", pct: 70, color: "#9e3b42", face: "🙄" },
-        { label: "Exhausted", pct: 84, color: "#5c6b57", face: "😩" },
-        { label: "Defeated", pct: 95, color: "#2d6a4f", face: "😮‍💨" },
-        { label: "Fine. Happy?", pct: 100, color: "#2d6a4f", face: "🥳" }
-      ];
-
-      const speechBubble = document.getElementById("speechBubble");
-      const controls = document.getElementById("controls");
-      const grumpFace = document.getElementById("grumpFace");
-      const hatCone = document.getElementById("hatCone");
-      const santaHat = document.getElementById("santaHat");
-      const moodLabel = document.getElementById("moodLabel");
-      const moodFill = document.getElementById("moodFill");
-      const idleNote = document.getElementById("idleNote");
-      const clickCountDisplay = document.getElementById("clickCountDisplay");
-      const skipCorner = document.getElementById("skipCorner");
-      const snowContainer = document.getElementById("snowContainer");
-
-      // Track clicks globally
-      document.addEventListener("click", (e) => {
-        if (e.target.id === "skipCorner") return;
-        totalClicks++;
-        clickCountDisplay.textContent = totalClicks;
-        resetIdleTimer();
+      // Global tap counter
+      appShell.addEventListener("click", (e) => {
+        if (e.target.closest("#chatHeader")) return;
+        taps++;
       });
 
-      // Tab title gag
-      document.addEventListener("visibilitychange", () => {
-        document.title = document.hidden ? AWAY_TITLE : ORIGINAL_TITLE;
-      });
+      function nowTime() {
+        const d = new Date();
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
 
-      // Skip with S key
+      function schedule(fn, ms) {
+        const id = setTimeout(fn, ms);
+        activeTimers.push(id);
+        return id;
+      }
+
+      function repeat(fn, ms) {
+        const id = setInterval(fn, ms);
+        activeIntervals.push(id);
+        return id;
+      }
+
+      function clearAsync() {
+        activeTimers.forEach(clearTimeout);
+        activeIntervals.forEach(clearInterval);
+        activeTimers = [];
+        activeIntervals = [];
+        removeTyping();
+      }
+
+      function showToast(text) {
+        if (toastEl) toastEl.remove();
+        clearTimeout(toastTimer);
+        toastEl = document.createElement("div");
+        toastEl.className = "toast";
+        toastEl.textContent = text;
+        appShell.appendChild(toastEl);
+        toastTimer = setTimeout(() => {
+          if (toastEl) toastEl.remove();
+          toastEl = null;
+        }, 1800);
+      }
+
+      function scrollBottom() {
+        requestAnimationFrame(() => {
+          chatBody.scrollTop = chatBody.scrollHeight;
+        });
+      }
+
+      function bumpUnread(delta) {
+        unreadCount = Math.max(0, unreadCount + delta);
+        unreadBadge.textContent = unreadCount;
+        unreadBadge.classList.remove("bump");
+        void unreadBadge.offsetWidth;
+        unreadBadge.classList.add("bump");
+      }
+
+      function drainBattery(amount) {
+        battery = Math.max(5, battery - amount);
+        batteryPct.textContent = battery + "%";
+        batteryFill.style.width = battery + "%";
+        if (battery > 55) {
+          batteryFill.style.backgroundColor = "#6ee7a8";
+        } else if (battery > 25) {
+          batteryFill.style.backgroundColor = "#fbbf24";
+        } else {
+          batteryFill.style.backgroundColor = "#f87171";
+        }
+      }
+
+      function setBattery(val) {
+        battery = val;
+        batteryPct.textContent = battery + "%";
+        batteryFill.style.width = battery + "%";
+        batteryFill.style.backgroundColor = "#6ee7a8";
+      }
+
+      function setStepProgress(step) {
+        const pct = Math.min(100, Math.round((step / 9) * 100));
+        stepStripFill.style.width = pct + "%";
+      }
+
+      function addSystem(text, isAlert) {
+        messagesSurvived++;
+        const el = document.createElement("div");
+        el.className = "sys-msg" + (isAlert ? " alert" : "");
+        el.textContent = text;
+        chatBody.appendChild(el);
+        scrollBottom();
+        return el;
+      }
+
+      function addMessage({ side = "in", sender = "", color = "#1f5c45", html = "", text = "", forwarded = false }) {
+        messagesSurvived++;
+        const row = document.createElement("div");
+        row.className = "msg-row " + side;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+
+        if (forwarded) {
+          const fwd = document.createElement("div");
+          fwd.className = "fwd-tag";
+          fwd.textContent = "↪ Forwarded many times";
+          bubble.appendChild(fwd);
+        }
+
+        if (side === "in" && sender) {
+          const nameEl = document.createElement("div");
+          nameEl.className = "sender-name";
+          nameEl.style.color = color;
+          nameEl.textContent = sender;
+          bubble.appendChild(nameEl);
+        }
+
+        const content = document.createElement("div");
+        if (html) content.innerHTML = html;
+        else content.textContent = text;
+        bubble.appendChild(content);
+
+        const time = document.createElement("span");
+        time.className = "msg-time";
+        time.textContent = side === "out" ? nowTime() + " ✓✓" : nowTime();
+        bubble.appendChild(time);
+
+        row.appendChild(bubble);
+        chatBody.appendChild(row);
+        scrollBottom();
+        return row;
+      }
+
+      function addCenterCard(el) {
+        const row = document.createElement("div");
+        row.className = "msg-row center-card";
+        row.appendChild(el);
+        chatBody.appendChild(row);
+        scrollBottom();
+        return row;
+      }
+
+      let typingNode = null;
+      function showTyping(label) {
+        removeTyping();
+        typingNode = document.createElement("div");
+        typingNode.className = "typing-row";
+        typingNode.innerHTML = `<span>${label}</span><span class="dots"><span></span><span></span><span></span></span>`;
+        chatBody.appendChild(typingNode);
+        scrollBottom();
+      }
+
+      function removeTyping() {
+        if (typingNode) {
+          typingNode.remove();
+          typingNode = null;
+        }
+      }
+
+      function setActions(buttons, hint) {
+        actionStack.innerHTML = "";
+        if (hint !== undefined) replyHintText.textContent = hint;
+        buttons.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn " + (b.cls || "");
+          btn.textContent = b.label;
+          if (b.disabled) btn.disabled = true;
+          btn.addEventListener("click", b.onClick);
+          actionStack.appendChild(btn);
+        });
+      }
+
+      function startSnow() {
+        snowLayer.innerHTML = "";
+        const symbols = ["❄", "❅", "❆", "✦"];
+        for (let i = 0; i < 26; i++) {
+          const s = document.createElement("span");
+          s.className = "flake";
+          s.textContent = symbols[i % symbols.length];
+          s.style.left = Math.random() * 100 + "%";
+          s.style.fontSize = (0.7 + Math.random() * 0.85) + "rem";
+          s.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+          s.style.animationDuration = (4.5 + Math.random() * 5) + "s";
+          s.style.animationDelay = (-Math.random() * 6) + "s";
+          snowLayer.appendChild(s);
+        }
+      }
+
+      function stopSnow() {
+        snowLayer.innerHTML = "";
+      }
+
+      // Skip shortcuts: S key or triple-tap header
+      function skipStep() {
+        if (currentStep < 9) {
+          showToast("Skipped step " + currentStep);
+          goToStep(currentStep + 1);
+        }
+      }
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "s" || e.key === "S") {
-          if (currentScreen < 7) {
-            nextScreen();
-          }
+          skipStep();
         }
       });
 
-      // Triple-tap corner on mobile
-      skipCorner.addEventListener("click", () => {
-        cornerTaps++;
-        clearTimeout(cornerTapTimer);
-        if (cornerTaps >= 3) {
-          cornerTaps = 0;
-          if (currentScreen < 7) nextScreen();
+      chatHeader.addEventListener("click", () => {
+        headerTapCount++;
+        clearTimeout(headerTapTimer);
+        if (headerTapCount >= 3) {
+          headerTapCount = 0;
+          skipStep();
         } else {
-          cornerTapTimer = setTimeout(() => {
-            cornerTaps = 0;
-          }, 600);
+          headerTapTimer = setTimeout(() => {
+            headerTapCount = 0;
+          }, 550);
         }
       });
 
-      function resetIdleTimer() {
-        idleNote.textContent = "";
-        clearTimeout(idleTimer);
-        if (currentScreen < 7) {
-          idleTimer = setTimeout(() => {
-            const insults = [
-              "Still here?",
-              "You really have nothing better to do, huh?",
-              "I'm not paying rent for you to stare at me.",
-              "Any day now..."
-            ];
-            idleNote.textContent = insults[Math.floor(Math.random() * insults.length)];
-          }, 5000);
+      function goToStep(step) {
+        clearAsync();
+        stepRunId++;
+        currentStep = step;
+        setStepProgress(step);
+
+        switch (step) {
+          case 1: runStep1(); break;
+          case 2: runStep2(); break;
+          case 3: runStep3(); break;
+          case 4: runStep4(); break;
+          case 5: runStep5(); break;
+          case 6: runStep6(); break;
+          case 7: runStep7(); break;
+          case 8: runStep8(); break;
+          case 9: runStep9(); break;
         }
       }
 
-      function shakeGrump() {
-        grumpFace.classList.remove("shake");
-        void grumpFace.offsetWidth;
-        grumpFace.classList.add("shake");
-      }
+      // ---------- STEP 1: Forced Join ----------
+      function runStep1() {
+        const myRun = stepRunId;
+        let leaveTries = 0;
 
-      function updateMood(index) {
-        const state = moodStates[index] || moodStates[0];
-        moodLabel.textContent = state.label;
-        moodFill.style.width = state.pct + "%";
-        moodFill.style.backgroundColor = state.color;
-        grumpFace.textContent = state.face;
+        chatBody.innerHTML = "";
+        stopSnow();
 
-        // Gradually add red & green as user progresses
-        const progress = index / 7;
-        document.body.style.setProperty("--festive-opacity", progress.toFixed(2));
-        if (index >= 2) {
-          hatCone.style.borderBottomColor = "#b83b3b";
-        } else {
-          hatCone.style.borderBottomColor = "#8c8c88";
-        }
-        if (index >= 5) {
-          grumpFace.style.borderColor = "#2d6a4f";
-        }
-      }
+        const datePill = document.createElement("div");
+        datePill.className = "date-pill";
+        datePill.textContent = "Today · December 25";
+        chatBody.appendChild(datePill);
 
-      function cleanupScreen() {
-        clearInterval(s2SlipInterval);
-        document.body.classList.remove("dark-mode", "finale-mode");
-        const existingHat = document.querySelector(".peeking-hat");
-        if (existingHat) existingHat.remove();
-        const existingTorch = document.querySelector(".torch-overlay");
-        if (existingTorch) existingTorch.remove();
-        const existingSwitch = document.querySelector(".light-switch");
-        if (existingSwitch) existingSwitch.remove();
-        snowContainer.innerHTML = "";
-      }
+        addSystem("Grandma added you.");
+        addMessage({
+          sender: "Grandma 👵",
+          color: "#b93838",
+          text: "Hello beta! Merry Christmas! Nobody leaves until everyone sees the greeting card 🎄"
+        });
 
-      function nextScreen() {
-        cleanupScreen();
-        currentScreen++;
-        renderScreen(currentScreen);
-      }
-
-      function renderScreen(index) {
-        controls.innerHTML = "";
-        updateMood(index);
-        resetIdleTimer();
-
-        switch (index) {
-          case 0: renderScreen1(); break;
-          case 1: renderScreen2(); break;
-          case 2: renderScreen3(); break;
-          case 3: renderScreen4(); break;
-          case 4: renderScreen5(); break;
-          case 5: renderScreen6(); break;
-          case 6: renderScreen7(); break;
-          case 7: renderScreen8(); break;
-        }
-      }
-
-      // Screen 1: "No." (Click 3 times as refusals get ruder)
-      function renderScreen1() {
-        s1Clicks = 0;
-        const refusals = [
-          "No.",
-          "I said no. Go away.",
-          "Seriously? Stop clicking that.",
-          "Fine. You're exhausting. Next."
-        ];
-        speechBubble.textContent = refusals[0];
-
-        const btn = document.createElement("button");
-        btn.className = "primary";
-        btn.textContent = "Give me my greeting";
-        btn.addEventListener("click", () => {
-          s1Clicks++;
-          shakeGrump();
-          if (s1Clicks < 3) {
-            speechBubble.textContent = refusals[s1Clicks];
+        function updateStep1Buttons() {
+          if (myRun !== stepRunId) return;
+          if (leaveTries < 2) {
+            setActions([
+              {
+                label: "🚪 Leave Group",
+                cls: "btn-red",
+                onClick: () => {
+                  leaveTries++;
+                  drainBattery(10);
+                  bumpUnread(1);
+                  setActions([{ label: "Leaving...", disabled: true, onClick: () => {} }], "Wait a second...");
+                  addSystem("You left the group.");
+                  schedule(() => {
+                    if (myRun !== stepRunId) return;
+                    if (leaveTries === 1) {
+                      addSystem("Grandma added you back.");
+                      addMessage({
+                        sender: "Grandma 👵",
+                        color: "#b93838",
+                        text: "Oops, your finger slipped! Stay right here."
+                      });
+                    } else {
+                      addSystem("Grandma added you back. (Admin locked Exit)");
+                      addMessage({
+                        sender: "Grandma 👵",
+                        color: "#b93838",
+                        text: "Who leaves before cake?! Fine, I locked the door 🔒"
+                      });
+                    }
+                    updateStep1Buttons();
+                  }, 320);
+                }
+              },
+              {
+                label: "Stay (sigh)",
+                cls: "btn-soft",
+                onClick: () => goToStep(2)
+              }
+            ], leaveTries === 0 ? "Try leaving. We dare you." : `Re-added ${leaveTries}/2 times`);
           } else {
-            nextScreen();
-          }
-        });
-        controls.appendChild(btn);
-      }
-
-      // Screen 2: Say please (Politeness slider that slips back)
-      function renderScreen2() {
-        speechBubble.textContent = "Say 'please' like you mean it. That last click felt rude.";
-
-        const box = document.createElement("div");
-        box.className = "slider-box";
-        box.innerHTML = `
-          <div class="slider-labels">
-            <span>Rude</span>
-            <span id="politeVal">10% sincere</span>
-            <span>Sincere</span>
-          </div>
-          <input type="range" id="politeSlider" min="0" max="100" value="10" />
-        `;
-        controls.appendChild(box);
-
-        const slider = document.getElementById("politeSlider");
-        const politeVal = document.getElementById("politeVal");
-
-        const submitBtn = document.createElement("button");
-        submitBtn.className = "primary";
-        submitBtn.textContent = "Please?";
-        submitBtn.addEventListener("click", () => {
-          if (Number(slider.value) >= 88) {
-            nextScreen();
-          } else {
-            shakeGrump();
-            speechBubble.textContent = "Not sincere enough. Slide it all the way up.";
-          }
-        });
-        controls.appendChild(submitBtn);
-
-        s2SlipInterval = setInterval(() => {
-          const val = Number(slider.value);
-          if (val > 10 && val < 95) {
-            slider.value = Math.max(10, val - 3);
-            politeVal.textContent = slider.value + "% sincere";
-          }
-        }, 120);
-
-        slider.addEventListener("input", () => {
-          politeVal.textContent = slider.value + "% sincere";
-        });
-      }
-
-      // Screen 3: Fake 404 (Click the hat peeking from the corner)
-      function renderScreen3() {
-        speechBubble.innerHTML = `
-          <div class="fake-404">
-            <h1>404</h1>
-            <p>Christmas not found. <em>*ahem*</em></p>
-          </div>
-        `;
-
-        const hint = document.createElement("p");
-        hint.style.fontSize = "0.85rem";
-        hint.style.color = "var(--muted)";
-        hint.textContent = "Nothing to see here. Definitely not hiding in the corner.";
-        controls.appendChild(hint);
-
-        const hat = document.createElement("div");
-        hat.className = "peeking-hat";
-        hat.textContent = "🎅";
-        hat.title = "Hey!";
-        hat.addEventListener("click", () => {
-          nextScreen();
-        });
-        document.body.appendChild(hat);
-      }
-
-      // Screen 4: Lights off (Torch search for switch)
-      function renderScreen4() {
-        document.body.classList.add("dark-mode");
-        speechBubble.textContent = "Lights off to save electricity. Good luck finding the switch.";
-
-        const overlay = document.createElement("div");
-        overlay.className = "torch-overlay";
-        document.body.appendChild(overlay);
-
-        const sw = document.createElement("button");
-        sw.className = "light-switch";
-        sw.textContent = "💡 Switch";
-        const topPct = 25 + Math.random() * 50;
-        const leftPct = 15 + Math.random() * 65;
-        sw.style.top = topPct + "%";
-        sw.style.left = leftPct + "%";
-        sw.addEventListener("click", () => {
-          nextScreen();
-        });
-        document.body.appendChild(sw);
-
-        function moveTorch(x, y) {
-          overlay.style.setProperty("--tx", x + "px");
-          overlay.style.setProperty("--ty", y + "px");
-        }
-
-        const onMouse = (e) => moveTorch(e.clientX, e.clientY);
-        const onTouch = (e) => {
-          if (e.touches[0]) {
-            moveTorch(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        };
-
-        window.addEventListener("mousemove", onMouse);
-        window.addEventListener("touchmove", onTouch, { passive: true });
-      }
-
-      // Screen 5: Apology (Words rearrange into "I am a soggy cookie", submit on 2nd try)
-      function renderScreen5() {
-        s5Attempts = 0;
-        s5Words = [];
-        speechBubble.textContent = "Apologise for disturbing me. Tap the words to build your apology.";
-
-        const slot = document.createElement("div");
-        slot.className = "sentence-slot";
-        slot.textContent = "Tap words below...";
-        controls.appendChild(slot);
-
-        const bank = document.createElement("div");
-        bank.className = "word-bank";
-        const words = ["I", "am", "sorry", "for", "being", "annoying"];
-        words.forEach((w) => {
-          const chip = document.createElement("span");
-          chip.className = "word-chip";
-          chip.textContent = w;
-          chip.addEventListener("click", () => {
-            s5Words.push(w);
-            slot.textContent = s5Words.join(" ");
-          });
-          bank.appendChild(chip);
-        });
-        controls.appendChild(bank);
-
-        const btnRow = document.createElement("div");
-        btnRow.className = "btn-row";
-
-        const clearBtn = document.createElement("button");
-        clearBtn.textContent = "Clear";
-        clearBtn.addEventListener("click", () => {
-          s5Words = [];
-          slot.textContent = "Tap words below...";
-        });
-
-        const submitBtn = document.createElement("button");
-        submitBtn.className = "primary";
-        submitBtn.textContent = "Send Apology";
-        submitBtn.addEventListener("click", () => {
-          s5Attempts++;
-          if (s5Attempts === 1) {
-            shakeGrump();
-            slot.textContent = "I am a soggy cookie";
-            speechBubble.textContent = "Oops, my autocorrect fixed it. Try submitting it again.";
-          } else {
-            nextScreen();
-          }
-        });
-
-        btnRow.appendChild(clearBtn);
-        btnRow.appendChild(submitBtn);
-        controls.appendChild(btnRow);
-      }
-
-      // Screen 6: Promise ("Promise not to sing?" Yes/No swap, pick Yes twice)
-      function renderScreen6() {
-        s6YesCount = 0;
-        s6Swapped = false;
-        speechBubble.textContent = "One last thing: do you promise NOT to sing any Christmas carols?";
-
-        const btnRow = document.createElement("div");
-        btnRow.className = "btn-row";
-
-        const btnA = document.createElement("button");
-        const btnB = document.createElement("button");
-
-        function updateLabels() {
-          btnA.textContent = s6Swapped ? "No" : "Yes";
-          btnB.textContent = s6Swapped ? "Yes" : "No";
-          btnA.className = s6Swapped ? "" : "primary";
-          btnB.className = s6Swapped ? "primary" : "";
-        }
-
-        function handleChoice(choiceText) {
-          if (choiceText === "Yes") {
-            s6YesCount++;
-            if (s6YesCount >= 2) {
-              nextScreen();
-            } else {
-              s6Swapped = !s6Swapped;
-              updateLabels();
-              shakeGrump();
-              speechBubble.textContent = "Are you sure? Confirm it one more time.";
-            }
-          } else {
-            shakeGrump();
-            speechBubble.textContent = "Wrong answer. I'm not letting you sing.";
+            setActions([
+              {
+                label: "Accept my fate & continue →",
+                cls: "btn-green",
+                onClick: () => goToStep(2)
+              }
+            ], "Exit button removed by Grandma");
           }
         }
 
-        btnA.addEventListener("click", () => handleChoice(btnA.textContent));
-        btnB.addEventListener("click", () => handleChoice(btnB.textContent));
-
-        updateLabels();
-        btnRow.appendChild(btnA);
-        btnRow.appendChild(btnB);
-        controls.appendChild(btnRow);
+        updateStep1Buttons();
       }
 
-      // Screen 7: Tiny Greeting
-      function renderScreen7() {
-        speechBubble.innerHTML = `
-          <div>Fine. Here it is:</div>
-          <div class="tiny-greeting">ok. merry christmas. happy now?</div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.className = "primary";
-        btn.textContent = "No, do it properly";
-        btn.addEventListener("click", () => {
-          nextScreen();
-        });
-        controls.appendChild(btn);
-      }
-
-      // Screen 8: Finale
-      function renderScreen8() {
-        document.body.classList.add("finale-mode");
-        santaHat.style.transform = "rotate(0deg) translateX(0)";
-        hatCone.style.borderBottomColor = "#b83b3b";
-
-        speechBubble.innerHTML = `
-          <div class="finale-title">Merry Christmas! 🎄</div>
-          <p style="margin-top: 10px; font-size: 0.95rem;">
-            Okay fine, you win. Have a genuinely great holiday.<br/>
-            <strong>Don't tell anyone I smiled.</strong>
-          </p>
-        `;
-
-        const stats = document.createElement("div");
-        stats.className = "stats-card";
-        stats.innerHTML = `You survived Grump in <strong>${totalClicks}</strong> clicks.`;
-        controls.appendChild(stats);
-
-        const replayBtn = document.createElement("button");
-        replayBtn.textContent = "Bother Grump Again";
-        replayBtn.addEventListener("click", () => {
-          totalClicks = 0;
-          clickCountDisplay.textContent = "0";
-          currentScreen = 0;
-          cleanupScreen();
-          santaHat.style.transform = "rotate(-14deg) translateX(-6px)";
-          renderScreen(0);
-        });
-        controls.appendChild(replayBtn);
-
-        spawnSnow();
-      }
-
-      function spawnSnow() {
-        const flakes = ["❄", "❅", "❆", "·"];
-        for (let i = 0; i < 28; i++) {
+      // ---------- STEP 2: Flood of Silly Forwards ----------
+      function runStep2() {
+        const myRun = stepRunId;
+        addCenterCard((() => {
           const el = document.createElement("div");
-          el.className = "snowflake";
-          el.textContent = flakes[i % flakes.length];
-          el.style.left = Math.random() * 100 + "vw";
-          el.style.fontSize = (0.7 + Math.random() * 0.9) + "rem";
-          el.style.animationDuration = (4 + Math.random() * 5) + "s";
-          el.style.animationDelay = (Math.random() * 4) + "s";
-          snowContainer.appendChild(el);
-        }
+          el.className = "tease-card";
+          el.innerHTML = "🎁 <strong>Your Christmas greeting is here!</strong><br/><span style='font-size:0.78rem;color:#6c655a;'>Tap quickly before the family wakes up...</span>";
+          return el;
+        })());
+
+        setActions([
+          { label: "Wait for the flood...", cls: "", disabled: true, onClick: () => {} }
+        ], "Incoming messages...");
+
+        const flood = [
+          {
+            sender: "Aunty 🌺",
+            color: "#9d174d",
+            art: "art-flowers",
+            emoji: "🌹☀️🌼",
+            text: "GOOD MORNING!! May your Thursday sparkle like rose petals ✨"
+          },
+          {
+            sender: "Uncle 🧐",
+            color: "#1e40af",
+            art: "art-health",
+            emoji: "🍋💧",
+            text: "Drinking warm lemon water makes your phone battery last 400% longer. Share with family!"
+          },
+          {
+            sender: "Cousin 1 😂",
+            color: "#b45309",
+            art: "art-chain",
+            emoji: "📢🔥🍀",
+            text: "Forward to 10 people in 5 mins or your Wi-Fi will turn slow on Dec 26."
+          },
+          {
+            sender: "Grandpa 🎅",
+            color: "#1f5c45",
+            art: "art-star",
+            emoji: "🌸🕊️✨",
+            text: "Blessed morning dear ones. Is this the right group for the plum cake?"
+          },
+          {
+            sender: "Aunty 🌺",
+            color: "#9d174d",
+            art: "art-cake",
+            emoji: "🎂🎉",
+            text: "Sending 19 blurry photos of my neighbour's fern. Merry Xmas!!"
+          }
+        ];
+
+        flood.forEach((item, idx) => {
+          schedule(() => {
+            if (myRun !== stepRunId) return;
+            bumpUnread(7 + idx * 3);
+            drainBattery(2);
+            addMessage({
+              sender: item.sender,
+              color: item.color,
+              forwarded: true,
+              html: `<div class="fwd-art ${item.art}">${item.emoji}</div><div>${item.text}</div>`
+            });
+          }, 420 + idx * 620);
+        });
+
+        schedule(() => {
+          if (myRun !== stepRunId) return;
+          addSystem("Your greeting was buried under 247 messages.");
+          setActions([
+            {
+              label: "Scroll back up ↑",
+              cls: "btn-green",
+              onClick: () => goToStep(3)
+            }
+          ], "Greeting lost in chaos");
+        }, 420 + flood.length * 620 + 200);
       }
 
-      // Initialize
-      renderScreen(0);
+      // ---------- STEP 3: Aunt Placement Interrogation ----------
+      function runStep3() {
+        const myRun = stepRunId;
+        let attempts = 0;
+
+        addMessage({
+          sender: "Aunty 🧐",
+          color: "#9d174d",
+          text: "Anyway, Merry Christmas! Tell me honestly... Placed aa? What package?"
+        });
+
+        const options = [
+          {
+            id: "study",
+            label: "📚 Still studying, Aunty",
+            follow: "Oh! Neighbour's son got 24 LPA in 2nd year itself. Eat more almonds!"
+          },
+          {
+            id: "free",
+            label: "💻 I'm freelancing!",
+            follow: "So... no proper job? Should I ask Uncle's friend about a bank exam?"
+          },
+          {
+            id: "secret",
+            label: "🙂 It's a secret",
+            follow: "Secret means less than ₹8 LPA, right? Don't worry, Grandma will pray."
+          }
+        ];
+
+        function showChoices() {
+          if (myRun !== stepRunId) return;
+          setActions(
+            options.map((opt) => ({
+              label: opt.label,
+              cls: "btn-choice",
+              onClick: () => {
+                attempts++;
+                addMessage({ side: "out", text: opt.label.replace(/^.\s/, "") });
+                drainBattery(7);
+                bumpUnread(2);
+                setActions([{ label: "Aunty is typing...", disabled: true, onClick: () => {} }], `Attempt ${attempts}/3`);
+                showTyping("Aunty is typing");
+
+                schedule(() => {
+                  if (myRun !== stepRunId) return;
+                  removeTyping();
+                  addMessage({
+                    sender: "Aunty 🧐",
+                    color: "#9d174d",
+                    text: opt.follow
+                  });
+
+                  if (attempts >= 3) {
+                    schedule(() => {
+                      if (myRun !== stepRunId) return;
+                      addSystem("You survived the placement interrogation.");
+                      goToStep(4);
+                    }, 900);
+                  } else {
+                    showChoices();
+                  }
+                }, 850);
+              }
+            })),
+            `Pick a reply (${attempts}/3 tries)`
+          );
+        }
+
+        showChoices();
+      }
+
+      // ---------- STEP 4: Fake 14:00 Voice Note (10s, restarts once at 90%) ----------
+      function runStep4() {
+        const myRun = stepRunId;
+        let hasRestarted = false;
+        let isPlaying = false;
+
+        addMessage({
+          sender: "Aunty 🌺",
+          color: "#9d174d",
+          text: "Before you see the Christmas card, listen to this short voice note I recorded!"
+        });
+
+        const card = document.createElement("div");
+        card.className = "voice-card";
+        card.innerHTML = `
+          <div class="sender-name" style="color:#9d174d;margin-bottom:6px;">Aunty 🌺 · Voice Note</div>
+          <div class="voice-top">
+            <button type="button" class="voice-play-btn" id="vnPlayBtn" aria-label="Play voice note">▶</button>
+            <div class="voice-track-wrap">
+              <div class="voice-bar"><div class="voice-bar-fill" id="vnFill"></div></div>
+              <div class="voice-time-row">
+                <span id="vnElapsed">00:00</span>
+                <span>14:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="voice-caption" id="vnCaption">Tap ▶ to read captions (actually takes ~10 seconds total).</div>
+        `;
+        addCenterCard(card);
+
+        const playBtn = card.querySelector("#vnPlayBtn");
+        const fill = card.querySelector("#vnFill");
+        const elapsed = card.querySelector("#vnElapsed");
+        const caption = card.querySelector("#vnCaption");
+
+        const captionsRun1 = [
+          { at: 0, text: "\"Hello? Is this recording? Let me put it on speaker...\"" },
+          { at: 28, text: "\"Wait, the pressure cooker whistled. One second...\"" },
+          { at: 58, text: "\"Okay so what I was saying about Christmas cake is...\"" },
+          { at: 84, text: "\"Hold on, someone is ringing the doorbell—\"" }
+        ];
+
+        const captionsRun2 = [
+          { at: 0, text: "\"Sorry sorry, starting over so you don't miss anything!\"" },
+          { at: 32, text: "\"Basically Uncle forgot the password to the photo folder...\"" },
+          { at: 66, text: "\"So ask him directly in the chat, okay?\"" },
+          { at: 92, text: "\"Okay bye! Tell your mom I asked about her.\"" }
+        ];
+
+        function fmtFakeTime(pct) {
+          const totalSec = Math.floor((pct / 100) * 14 * 60);
+          const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+          const s = String(totalSec % 60).padStart(2, "0");
+          return `${m}:${s}`;
+        }
+
+        function startPlayback() {
+          if (isPlaying || myRun !== stepRunId) return;
+          isPlaying = true;
+          playBtn.disabled = true;
+          playBtn.textContent = "❚❚";
+
+          let pct = 0;
+          // 1st run hits 90% in ~4.5s, restarts once; 2nd run finishes in ~5s => ~9.5s total!
+          const stepMs = 100;
+          const incPerTick = hasRestarted ? 2.0 : 2.0;
+
+          const timer = repeat(() => {
+            if (myRun !== stepRunId) {
+              clearInterval(timer);
+              return;
+            }
+            pct = Math.min(100, pct + incPerTick);
+            fill.style.width = pct + "%";
+            elapsed.textContent = fmtFakeTime(pct);
+
+            const list = hasRestarted ? captionsRun2 : captionsRun1;
+            let currentCap = list[0].text;
+            for (const c of list) {
+              if (pct >= c.at) currentCap = c.text;
+            }
+            caption.textContent = currentCap;
+
+            if (!hasRestarted && pct >= 90) {
+              hasRestarted = true;
+              clearInterval(timer);
+              drainBattery(12);
+              caption.textContent = "⚠️ Interrupted at 90%! Voice note restarted from 00:00.";
+              showToast("Voice note restarted at 90%!");
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                pct = 0;
+                fill.style.width = "0%";
+                elapsed.textContent = "00:00";
+                isPlaying = false;
+                startPlayback();
+              }, 750);
+              return;
+            }
+
+            if (hasRestarted && pct >= 100) {
+              clearInterval(timer);
+              playBtn.textContent = "✓";
+              caption.textContent = "✅ Finished listening to 14 minutes of nothing.";
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                goToStep(5);
+              }, 650);
+            }
+          }, stepMs);
+        }
+
+        playBtn.addEventListener("click", () => {
+          setActions([{ label: "Listening politely...", disabled: true, onClick: () => {} }], "Cannot skip voice note (except S)");
+          startPlayback();
+        });
+
+        setActions([
+          {
+            label: "▶ Play 14:00 Voice Note",
+            cls: "btn-green",
+            onClick: () => {
+              setActions([{ label: "Listening politely...", disabled: true, onClick: () => {} }], "Cannot skip voice note (except S)");
+              startPlayback();
+            }
+          }
+        ], "Mandatory family voice note");
+      }
+
+      // ---------- STEP 5: Uncle Approval (Long typing... then 👍) ----------
+      function runStep5() {
+        const myRun = stepRunId;
+        addMessage({
+          sender: "Grandma 👵",
+          color: "#b93838",
+          text: "Okay! Ask Uncle to approve your Christmas greeting download."
+        });
+
+        setActions([
+          {
+            label: "🙏 Request Uncle's Approval",
+            cls: "btn-green",
+            onClick: () => {
+              addMessage({ side: "out", text: "Uncle, can you please approve the Christmas greeting download?" });
+              setActions([{ label: "Waiting for Uncle...", disabled: true, onClick: () => {} }], "He is composing an essay...");
+              showTyping("Uncle is typing");
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                removeTyping();
+                addSystem("Uncle stopped typing...");
+                drainBattery(6);
+              }, 1900);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                showTyping("Uncle is typing again");
+              }, 2600);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                removeTyping();
+                addMessage({
+                  sender: "Uncle 🧐",
+                  color: "#1e40af",
+                  html: `<div class="giant-thumb">👍</div>`
+                });
+                addSystem("Approved with zero enthusiasm.");
+                schedule(() => {
+                  if (myRun !== stepRunId) return;
+                  goToStep(6);
+                }, 850);
+              }, 4400);
+            }
+          }
+        ], "Admin approval required");
+      }
+
+      // ---------- STEP 6: Blurry Greeting + Storage Full ----------
+      function runStep6() {
+        const myRun = stepRunId;
+
+        const card = document.createElement("div");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="poster-wrap">
+            <div class="greeting-poster blurry" aria-hidden="true">
+              <div class="poster-emoji">🎄✨🎁</div>
+              <div class="poster-title">Merry Christmas!</div>
+              <div class="poster-sub">Wishing you warmth, joy, and zero forwarded messages.</div>
+            </div>
+            <div class="poster-overlay-pill">Low Res · 14 KB (Blurry)</div>
+          </div>
+        `;
+        addCenterCard(card);
+
+        setActions([
+          {
+            label: "⬇ Download HD (42 MB)",
+            cls: "btn-green",
+            onClick: () => {
+              drainBattery(14);
+              const warn = document.createElement("div");
+              warn.className = "storage-box";
+              warn.innerHTML = `
+                <div class="storage-title">⚠️ Storage Full</div>
+                <div style="font-size:0.8rem;color:#595247;">99% used by family forwards. Delete <strong>6 junk forwards</strong> to unlock the HD Christmas greeting.</div>
+                <div class="storage-bar"><div class="storage-bar-fill"></div></div>
+              `;
+              addCenterCard(warn);
+
+              setActions([
+                {
+                  label: "🧹 Clean up 6 junk forwards",
+                  cls: "btn-red",
+                  onClick: () => goToStep(7)
+                }
+              ], "Free up space to continue");
+            }
+          }
+        ], "Greeting downloaded (barely)");
+      }
+
+      // ---------- STEP 7: Delete 6 Junk Forwards (1 returns once) ----------
+      function runStep7() {
+        const myRun = stepRunId;
+        const junkTemplates = [
+          { id: "j1", icon: "🌹", title: "Good Morning Flower.jpg", size: "12 MB", sub: "Sent by Aunty at 5:04 AM" },
+          { id: "j2", icon: "🥛", title: "Boiled Water Cures Wi-Fi.pdf", size: "8 MB", sub: "University of Forwards" },
+          { id: "j3", icon: "📢", title: "Forward To 10 Friends.txt", size: "4 MB", sub: "Urgent blessing chain" },
+          { id: "j4", icon: "🎂", title: "Plum Cake Blur (42 photos)", size: "19 MB", sub: "Thumb covers half the lens" },
+          { id: "j5", icon: "😂", title: "2014 Minion Joke.png", size: "7 MB", sub: "Laughing emoji border" },
+          { id: "j6", icon: "✨", title: "Shiny Friday Star.gif", size: "14 MB", sub: "Forwarded many times" }
+        ];
+
+        let remaining = [...junkTemplates];
+        let deletedCount = 0;
+        let sneakBackDone = false;
+
+        const panel = document.createElement("div");
+        panel.className = "cleanup-panel";
+        panel.innerHTML = `
+          <div class="cleanup-header">
+            <span>🧹 Storage Cleaner</span>
+            <span id="cleanCounter">Deleted 0 / 6</span>
+          </div>
+          <div id="junkList" style="display:flex;flex-direction:column;gap:7px;"></div>
+        `;
+        addCenterCard(panel);
+
+        const junkList = panel.querySelector("#junkList");
+        const cleanCounter = panel.querySelector("#cleanCounter");
+
+        function renderJunk() {
+          junkList.innerHTML = "";
+          cleanCounter.textContent = `Deleted ${deletedCount} / 6`;
+
+          remaining.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "junk-item" + (item.returned ? " returned" : "");
+            row.innerHTML = `
+              <div class="junk-icon" aria-hidden="true">${item.icon}</div>
+              <div class="junk-info">
+                <div class="junk-title">${item.title}</div>
+                <div class="junk-sub">${item.size} · ${item.sub}</div>
+              </div>
+              <button type="button" class="del-btn">Delete</button>
+            `;
+            row.querySelector(".del-btn").addEventListener("click", () => {
+              remaining = remaining.filter((x) => x.id !== item.id);
+              deletedCount++;
+              bumpUnread(-20);
+
+              // One sneaks back once after deleting the 3rd item
+              if (deletedCount === 3 && !sneakBackDone) {
+                sneakBackDone = true;
+                deletedCount = 2; // requires deleting it once more to reach 6 real clears
+                drainBattery(10);
+                remaining.unshift({
+                  id: "j-back",
+                  icon: "🌹",
+                  title: "Good Morning Flower (AGAIN).jpg",
+                  size: "12 MB",
+                  sub: "Grandma just forwarded it again!",
+                  returned: true
+                });
+                showToast("Grandma forwarded one back!");
+                addSystem("Grandma re-sent Good Morning Flower.jpg", true);
+              }
+
+              renderJunk();
+              scrollBottom();
+
+              if (remaining.length === 0) {
+                cleanCounter.textContent = "All clear! 64 MB freed";
+                addSystem("Storage freed! Downloading HD greeting...");
+                setActions([{ label: "Opening greeting...", disabled: true, onClick: () => {} }], "Space ready!");
+                schedule(() => {
+                  if (myRun !== stepRunId) return;
+                  goToStep(8);
+                }, 650);
+              }
+            });
+            junkList.appendChild(row);
+          });
+        }
+
+        renderJunk();
+        setActions([
+          { label: "Delete all 6 items above ↑", cls: "btn-soft", disabled: true, onClick: () => {} }
+        ], "Clear junk forwards");
+      }
+
+      // ---------- STEP 8: Clear Greeting with Snow ----------
+      function runStep8() {
+        unreadCount = 0;
+        unreadBadge.textContent = "0";
+        unreadBadge.style.backgroundColor = "#2f8564";
+        startSnow();
+
+        const card = document.createElement("div");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="greeting-poster">
+            <div class="poster-emoji">🎄❤️✨</div>
+            <div class="poster-title">Merry Christmas!</div>
+            <div class="poster-sub">
+              You actually survived the family group chat.<br/>
+              Wishing you peace, good food, and quiet notifications.
+            </div>
+          </div>
+        `;
+        addCenterCard(card);
+
+        addMessage({
+          sender: "Grandma 👵",
+          color: "#b93838",
+          text: "See? Worth the wait! Now send love to everyone ❤️"
+        });
+
+        setActions([
+          {
+            label: "Yay! Continue →",
+            cls: "btn-green",
+            onClick: () => goToStep(9)
+          }
+        ], "HD greeting unlocked!");
+      }
+
+      // ---------- STEP 9: "Forward to 25 people or no cake" + End Card ----------
+      function runStep9() {
+        addMessage({
+          sender: "Grandma 👵",
+          color: "#b93838",
+          forwarded: true,
+          html: `<strong>Forward to 25 people or no cake 🍰</strong><br/><span style="font-size:0.8rem;color:#6c655a;">(Relax, nothing actually gets sent.)</span>`
+        });
+
+        function showEndCard(note) {
+          addSystem(note);
+          const end = document.createElement("div");
+          end.className = "end-card";
+          end.innerHTML = `
+            <div class="end-badge">Official Survivor</div>
+            <div class="end-title">You survived 247 messages!</div>
+            <div class="end-sub">And still got your Christmas cake.</div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-num">${taps}</div>
+                <div class="stat-lbl">Total Taps</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">${messagesSurvived}</div>
+                <div class="stat-lbl">Msgs Survived</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">${battery}%</div>
+                <div class="stat-lbl">Battery Left</div>
+              </div>
+            </div>
+          `;
+          addCenterCard(end);
+
+          setActions([
+            {
+              label: "🔁 Replay",
+              cls: "btn-green",
+              onClick: resetGame
+            }
+          ], "Merry Christmas! 🎄");
+        }
+
+        setActions([
+          {
+            label: "Forward to 25 (jk)",
+            cls: "btn-red",
+            onClick: () => {
+              showEndCard("Just kidding — zero spam sent! Here's your cake 🍰");
+            }
+          },
+          {
+            label: "Take cake anyway 🍰",
+            cls: "btn-green",
+            onClick: () => {
+              showEndCard("Bold move. Grandma respects it. Have two slices 🍰🍰");
+            }
+          }
+        ], "Final family rule");
+      }
+
+      function resetGame() {
+        taps = 0;
+        messagesSurvived = 0;
+        unreadCount = 247;
+        unreadBadge.textContent = "247";
+        unreadBadge.style.backgroundColor = "var(--festive-red)";
+        setBattery(100);
+        goToStep(1);
+      }
+
+      // Start!
+      goToStep(1);
     })();
   </script>
 </body>
