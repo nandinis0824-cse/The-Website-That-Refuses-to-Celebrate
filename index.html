@@ -32,6 +32,7 @@
     html, body {
       height: 100%;
       font-family: var(--font-sans);
+      background: url('background.jpg') center/cover no-repeat fixed;
       background-color: var(--bg);
       color: var(--text);
       transition: background-color 0.8s ease, color 0.5s ease;
@@ -40,12 +41,12 @@
     }
 
     body.dark-mode {
-      background-color: #0e0e0e;
+      background: #0e0e0e;
       color: #e5e5e2;
     }
 
     body.finale-mode {
-      background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 45%, #7f1d1d 100%);
+      background: linear-gradient(rgba(27, 67, 50, 0.35), rgba(127, 29, 29, 0.35)), url('background.jpg') center/cover no-repeat fixed;
       color: #fffdf7;
     }
 
