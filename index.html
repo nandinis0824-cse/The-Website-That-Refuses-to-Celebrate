@@ -167,6 +167,25 @@
       margin-top: 1px;
     }
 
+    .sound-btn {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .sound-btn:active { transform: scale(0.92); }
+    .sound-btn.muted { opacity: 0.55; }
+
     /* Battery Rage Meter */
     .battery-wrap {
       flex-shrink: 0;
@@ -1065,6 +1084,7 @@
         </div>
         <p class="member-list">Grandma, Aunty, Uncle, Cousin, You, +18 others</p>
       </div>
+      <button type="button" class="sound-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
       <div class="battery-wrap" aria-label="Patience battery meter">
         <div class="battery-row">
           <span class="battery-pct" id="batteryPct">100%</span>
@@ -1105,6 +1125,122 @@
       const chatHeader = document.getElementById("chatHeader");
       const snowLayer = document.getElementById("snowLayer");
       const appShell = document.getElementById("appShell");
+      const soundBtn = document.getElementById("soundBtn");
+
+      // Web Audio API Sound Engine (no external files, safe volume)
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      // Unlock audio on first interaction
+      document.addEventListener("pointerdown", () => { ensureAudio(); }, { once: true, passive: true });
+
+      soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+        soundBtn.classList.toggle("muted", !soundEnabled);
+        if (soundEnabled) {
+          ensureAudio();
+          playSendPop();
+        }
+      });
+
+      function tone({ freq = 880, freqEnd = null, type = "sine", dur = 0.09, gain = 0.09, delay = 0, filterFreq = null }) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (freqEnd !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
+        }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gain, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        if (filterFreq) {
+          const f = ctx.createBiquadFilter();
+          f.type = "bandpass";
+          f.frequency.setValueAtTime(filterFreq, t0);
+          f.Q.setValueAtTime(2.5, t0);
+          osc.connect(f);
+          f.connect(g);
+        } else {
+          osc.connect(g);
+        }
+        g.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      // Irritating double-ping family notification sound
+      function playPing() {
+        tone({ freq: 1175, type: "triangle", dur: 0.08, gain: 0.11, delay: 0 });
+        tone({ freq: 1568, type: "sine", dur: 0.12, gain: 0.11, delay: 0.085 });
+      }
+
+      // Subtle pop when user sends a message
+      function playSendPop() {
+        tone({ freq: 480, freqEnd: 720, type: "sine", dur: 0.06, gain: 0.07 });
+      }
+
+      // Irritating low buzz for errors / blocked actions
+      function playError() {
+        tone({ freq: 210, freqEnd: 150, type: "sawtooth", dur: 0.13, gain: 0.065, delay: 0 });
+        tone({ freq: 165, freqEnd: 115, type: "sawtooth", dur: 0.16, gain: 0.065, delay: 0.14 });
+      }
+
+      // Funny synthesized voice-note mumbling syllable
+      function playVoiceSyllable() {
+        const base = 240 + Math.random() * 180;
+        const end = 190 + Math.random() * 190;
+        tone({
+          freq: base,
+          freqEnd: end,
+          type: "triangle",
+          dur: 0.075 + Math.random() * 0.05,
+          gain: 0.075,
+          filterFreq: 550 + Math.random() * 450
+        });
+      }
+
+      // Pressure cooker whistle gag for Aunty's voice note
+      function playCookerWhistle() {
+        tone({ freq: 1680, freqEnd: 2100, type: "sine", dur: 0.28, gain: 0.055, delay: 0 });
+        tone({ freq: 2100, freqEnd: 1520, type: "sine", dur: 0.25, gain: 0.045, delay: 0.26 });
+      }
+
+      // Goofy restart bloop at 90%
+      function playRestartBloop() {
+        tone({ freq: 720, freqEnd: 180, type: "square", dur: 0.22, gain: 0.06 });
+      }
+
+      // Warm soft festive chime for Step 8 reveal
+      function playVictoryChime() {
+        tone({ freq: 523.25, type: "sine", dur: 0.24, gain: 0.08, delay: 0 });
+        tone({ freq: 659.25, type: "sine", dur: 0.24, gain: 0.08, delay: 0.13 });
+        tone({ freq: 783.99, type: "sine", dur: 0.36, gain: 0.09, delay: 0.26 });
+        tone({ freq: 1046.5, type: "triangle", dur: 0.5, gain: 0.07, delay: 0.39 });
+      }
 
       // State
       let currentStep = 1;
@@ -1221,6 +1357,8 @@
 
       function addMessage({ side = "in", sender = "", color = "#1f5c45", html = "", text = "", forwarded = false }) {
         messagesSurvived++;
+        if (side === "in") playPing();
+        else if (side === "out") playSendPop();
         const row = document.createElement("div");
         row.className = "msg-row " + side;
         const bubble = document.createElement("div");
@@ -1395,6 +1533,7 @@
                   drainBattery(12);
                   bumpUnread(2);
                   nudgeShell();
+                  playError();
                   setActions([{ label: "Leaving...", disabled: true, onClick: () => {} }], "Wait a second...");
                   addSystem("You left the group.");
                   schedule(() => {
@@ -1684,6 +1823,8 @@
           playBtn.textContent = "❚❚";
 
           let pct = 0;
+          let whistlePlayed = false;
+          let voiceTickCount = 0;
           // 1st run hits 90% in ~4.5s, restarts once; 2nd run finishes in ~5s => ~9.5s total!
           const stepMs = 100;
           const incPerTick = hasRestarted ? 2.0 : 2.0;
@@ -1697,6 +1838,16 @@
             fill.style.width = pct + "%";
             elapsed.textContent = fmtFakeTime(pct);
 
+            // Synthesized rambling voice-note sound
+            voiceTickCount++;
+            if (voiceTickCount % 2 === 0 && pct < 96) {
+              playVoiceSyllable();
+            }
+            if (!hasRestarted && !whistlePlayed && pct >= 28) {
+              whistlePlayed = true;
+              playCookerWhistle();
+            }
+
             const list = hasRestarted ? captionsRun2 : captionsRun1;
             let currentCap = list[0].text;
             for (const c of list) {
@@ -1709,6 +1860,7 @@
               clearInterval(timer);
               drainBattery(12);
               nudgeShell();
+              playRestartBloop();
               caption.textContent = "⚠️ Buffering on 1 bar of family Wi-Fi... Aunty coughed! Restarting from 00:00.";
               showToast("Restarted at 90%! So sorry!");
               schedule(() => {
@@ -1845,6 +1997,7 @@
                 if (myRun !== stepRunId) return;
                 drainBattery(14);
                 nudgeShell();
+                playError();
                 const warn = document.createElement("div");
                 warn.className = "storage-box";
                 warn.innerHTML = `
@@ -1931,6 +2084,7 @@
                   returned: true
                 });
                 showToast("Grandma forwarded one back!");
+                playError();
                 addSystem("Grandma re-sent Good Morning Flower.jpg", true);
               }
 
@@ -1959,6 +2113,7 @@
             onClick: () => {
               drainBattery(4);
               nudgeShell();
+              playError();
               showToast("Nice try! Delete them one by one.");
             }
           }
@@ -1971,6 +2126,7 @@
         unreadBadge.textContent = "0";
         unreadBadge.style.backgroundColor = "#2f8564";
         startSnow();
+        playVictoryChime();
 
         const card = document.createElement("div");
         card.className = "photo-card";
