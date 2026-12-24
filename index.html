@@ -1018,6 +1018,17 @@
       100% { transform: translateY(108dvh) translateX(-10px) rotate(360deg); }
     }
 
+    /* Gentle horizontal nudge for infuriating moments (no flashing) */
+    .app-shell.nudge {
+      animation: shellNudge 0.32s ease;
+    }
+
+    @keyframes shellNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
     /* Toast feedback */
     .toast {
       position: absolute;
@@ -1138,6 +1149,12 @@
         activeTimers = [];
         activeIntervals = [];
         removeTyping();
+      }
+
+      function nudgeShell() {
+        appShell.classList.remove("nudge");
+        void appShell.offsetWidth;
+        appShell.classList.add("nudge");
       }
 
       function showToast(text) {
@@ -1375,8 +1392,9 @@
                 cls: "btn-red",
                 onClick: () => {
                   leaveTries++;
-                  drainBattery(10);
-                  bumpUnread(1);
+                  drainBattery(12);
+                  bumpUnread(2);
+                  nudgeShell();
                   setActions([{ label: "Leaving...", disabled: true, onClick: () => {} }], "Wait a second...");
                   addSystem("You left the group.");
                   schedule(() => {
@@ -1386,14 +1404,14 @@
                       addMessage({
                         sender: "Grandma 👵",
                         color: "#b93838",
-                        text: "Oops, your finger slipped! Stay right here."
+                        text: "Oops, your finger slipped! Also I swapped your buttons so you don't accidentally leave again."
                       });
                     } else {
                       addSystem("Grandma added you back. (Admin locked Exit)");
                       addMessage({
                         sender: "Grandma 👵",
                         color: "#b93838",
-                        text: "Who leaves before cake?! Fine, I locked the door 🔒"
+                        text: "Who leaves before cake?! Fine, I deleted the Leave button 🔒"
                       });
                     }
                     updateStep1Buttons();
@@ -1489,13 +1507,34 @@
         schedule(() => {
           if (myRun !== stepRunId) return;
           addSystem("Your greeting was buried under 247 messages.");
-          setActions([
-            {
-              label: "Scroll back up ↑",
-              cls: "btn-green",
-              onClick: () => goToStep(3)
-            }
-          ], "Greeting lost in chaos");
+          let dodgedOnce = false;
+          function showScrollBtn(label, hint) {
+            setActions([
+              {
+                label,
+                cls: "btn-green",
+                onClick: () => {
+                  if (!dodgedOnce) {
+                    dodgedOnce = true;
+                    bumpUnread(9);
+                    drainBattery(4);
+                    nudgeShell();
+                    addMessage({
+                      sender: "Cousin 2 🤦",
+                      color: "#b45309",
+                      forwarded: true,
+                      text: "WAIT—one more Good Morning! 🌸"
+                    });
+                    showToast("Oop, buried even deeper!");
+                    showScrollBtn("Okay NOW scroll back up ↑", "Stop sending flowers!!");
+                  } else {
+                    goToStep(3);
+                  }
+                }
+              }
+            ], hint);
+          }
+          showScrollBtn("Scroll back up ↑", "Greeting lost in chaos");
         }, 420 + flood.length * 620 + 200);
       }
 
@@ -1514,17 +1553,17 @@
           {
             id: "study",
             label: "📚 Still studying, Aunty",
-            follow: "Oh! Neighbour's son got 24 LPA in 2nd year itself. Eat more almonds!"
+            follow: "Still studying?! Neighbour's son got 24 LPA in 2nd year AND bought his mom a scooter."
           },
           {
             id: "free",
             label: "💻 I'm freelancing!",
-            follow: "So... no proper job? Should I ask Uncle's friend about a bank exam?"
+            follow: "So... unemployed with a laptop? Should I ask Uncle's friend about a bank exam?"
           },
           {
             id: "secret",
             label: "🙂 It's a secret",
-            follow: "Secret means less than ₹8 LPA, right? Don't worry, Grandma will pray."
+            follow: "Secret means ₹12,000/month, right? Don't worry, I'll tell everyone you're 'between dreams'."
           }
         ];
 
@@ -1551,12 +1590,24 @@
                     text: opt.follow
                   });
 
+                  if (attempts === 2) {
+                    schedule(() => {
+                      if (myRun !== stepRunId) return;
+                      addMessage({
+                        sender: "Cousin 1 😂",
+                        color: "#b45309",
+                        text: "Bro just tell her the package 💀"
+                      });
+                      nudgeShell();
+                    }, 300);
+                  }
+
                   if (attempts >= 3) {
                     schedule(() => {
                       if (myRun !== stepRunId) return;
                       addSystem("You survived the placement interrogation.");
                       goToStep(4);
-                    }, 900);
+                    }, 950);
                   } else {
                     showChoices();
                   }
@@ -1657,8 +1708,9 @@
               hasRestarted = true;
               clearInterval(timer);
               drainBattery(12);
-              caption.textContent = "⚠️ Interrupted at 90%! Voice note restarted from 00:00.";
-              showToast("Voice note restarted at 90%!");
+              nudgeShell();
+              caption.textContent = "⚠️ Buffering on 1 bar of family Wi-Fi... Aunty coughed! Restarting from 00:00.";
+              showToast("Restarted at 90%! So sorry!");
               schedule(() => {
                 if (myRun !== stepRunId) return;
                 pct = 0;
@@ -1720,14 +1772,26 @@
               schedule(() => {
                 if (myRun !== stepRunId) return;
                 removeTyping();
-                addSystem("Uncle stopped typing...");
-                drainBattery(6);
-              }, 1900);
+                addSystem("Read ✓✓ · Uncle stopped typing...");
+                drainBattery(5);
+              }, 1700);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
-                showTyping("Uncle is typing again");
-              }, 2600);
+                showTyping("Uncle is typing a long paragraph");
+              }, 2400);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                removeTyping();
+                addSystem("Uncle stopped typing again...");
+                drainBattery(4);
+              }, 3600);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                showTyping("Uncle is typing");
+              }, 4150);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
@@ -1737,12 +1801,13 @@
                   color: "#1e40af",
                   html: `<div class="giant-thumb">👍</div>`
                 });
-                addSystem("Approved with zero enthusiasm.");
+                nudgeShell();
+                addSystem("All that typing for one thumb.");
                 schedule(() => {
                   if (myRun !== stepRunId) return;
                   goToStep(6);
-                }, 850);
-              }, 4400);
+                }, 900);
+              }, 5150);
             }
           }
         ], "Admin approval required");
@@ -1771,23 +1836,32 @@
             label: "⬇ Download HD (42 MB)",
             cls: "btn-green",
             onClick: () => {
-              drainBattery(14);
-              const warn = document.createElement("div");
-              warn.className = "storage-box";
-              warn.innerHTML = `
-                <div class="storage-title">⚠️ Storage Full</div>
-                <div style="font-size:0.8rem;color:#595247;">99% used by family forwards. Delete <strong>6 junk forwards</strong> to unlock the HD Christmas greeting.</div>
-                <div class="storage-bar"><div class="storage-bar-fill"></div></div>
-              `;
-              addCenterCard(warn);
+              setActions([{ label: "Downloading 98%...", disabled: true, onClick: () => {} }], "Almost there!");
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                setActions([{ label: "Downloading 99.9%...", disabled: true, onClick: () => {} }], "Just 1 KB left...");
+              }, 550);
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                drainBattery(14);
+                nudgeShell();
+                const warn = document.createElement("div");
+                warn.className = "storage-box";
+                warn.innerHTML = `
+                  <div class="storage-title">⚠️ Storage Full (1 KB short!)</div>
+                  <div style="font-size:0.8rem;color:#595247;">99.9% used by family forwards. Delete <strong>6 junk forwards</strong> to unlock the HD Christmas greeting.</div>
+                  <div class="storage-bar"><div class="storage-bar-fill"></div></div>
+                `;
+                addCenterCard(warn);
 
-              setActions([
-                {
-                  label: "🧹 Clean up 6 junk forwards",
-                  cls: "btn-red",
-                  onClick: () => goToStep(7)
-                }
-              ], "Free up space to continue");
+                setActions([
+                  {
+                    label: "🧹 Clean up 6 junk forwards",
+                    cls: "btn-red",
+                    onClick: () => goToStep(7)
+                  }
+                ], "Free up space to continue");
+              }, 1200);
             }
           }
         ], "Greeting downloaded (barely)");
@@ -1879,7 +1953,15 @@
 
         renderJunk();
         setActions([
-          { label: "Delete all 6 items above ↑", cls: "btn-soft", disabled: true, onClick: () => {} }
+          {
+            label: "Delete All (Shortcut)",
+            cls: "btn-soft",
+            onClick: () => {
+              drainBattery(4);
+              nudgeShell();
+              showToast("Nice try! Delete them one by one.");
+            }
+          }
         ], "Clear junk forwards");
       }
 
