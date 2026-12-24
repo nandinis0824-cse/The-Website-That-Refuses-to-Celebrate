@@ -1277,6 +1277,57 @@
         tone({ freq: 820, freqEnd: 160, type: "square", dur: 0.26, gain: 0.14 });
       }
 
+      // Warm festive Jingle Bells Christmas song loop (Web Audio API)
+      let xmasSongTimer = null;
+      let xmasSongActive = false;
+
+      function stopChristmasSong() {
+        xmasSongActive = false;
+        if (xmasSongTimer) {
+          clearTimeout(xmasSongTimer);
+          xmasSongTimer = null;
+        }
+      }
+
+      function startChristmasSong() {
+        stopChristmasSong();
+        xmasSongActive = true;
+        // Notes: [freqHz, durationBeats] — Jingle Bells chorus
+        const melody = [
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+          [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+          [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+          [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2],
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [659.25, 1], [659.25, 2],
+          [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+          [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+          [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+          [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1], [523.25, 4]
+        ];
+        const beatSec = 0.24;
+        let idx = 0;
+
+        function playNext() {
+          if (!xmasSongActive) return;
+          const [freq, beats] = melody[idx];
+          const dur = beats * beatSec;
+          if (soundEnabled) {
+            tone({ freq, type: "triangle", dur: dur * 0.88, gain: 0.11, delay: 0 });
+            // Soft sleigh-bell shimmer on strong beats
+            if (idx % 4 === 0) {
+              tone({ freq: freq * 2, type: "sine", dur: dur * 0.45, gain: 0.035, delay: 0 });
+            }
+          }
+          idx = (idx + 1) % melody.length;
+          xmasSongTimer = setTimeout(playNext, dur * 1000);
+        }
+
+        playNext();
+      }
+
       // Warm soft festive chime for Step 8 reveal
       function playVictoryChime() {
         tone({ freq: 523.25, type: "sine", dur: 0.24, gain: 0.08, delay: 0 });
@@ -1973,32 +2024,58 @@
             cls: "btn-green",
             onClick: () => {
               addMessage({ side: "out", text: "Uncle, can you please approve the Christmas greeting download?" });
-              setActions([{ label: "Waiting for Uncle...", disabled: true, onClick: () => {} }], "He is composing an essay...");
+              setActions([
+                {
+                  label: "😤 Poke Uncle",
+                  cls: "btn-soft",
+                  onClick: () => {
+                    drainBattery(3);
+                    nudgeShell();
+                    playError();
+                    showToast("Shh! You broke his train of thought.");
+                  }
+                }
+              ], "He is composing an essay... (do not rush him)");
               showTyping("Uncle is typing");
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
                 removeTyping();
-                addSystem("Read ✓✓ · Uncle stopped typing...");
-                drainBattery(5);
-              }, 1700);
+                addSystem("Read ✓✓ · Uncle put his reading glasses on...");
+                drainBattery(4);
+              }, 1600);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
-                showTyping("Uncle is typing a long paragraph");
+                showTyping("Uncle is typing a long essay");
               }, 2400);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
                 removeTyping();
-                addSystem("Uncle stopped typing again...");
+                addSystem("Uncle stopped typing and stared at the screen...");
                 drainBattery(4);
-              }, 3600);
+                nudgeShell();
+              }, 4100);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
                 showTyping("Uncle is typing");
-              }, 4150);
+              }, 4900);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                removeTyping();
+                addSystem("Uncle accidentally opened the selfie camera...");
+                playError();
+                drainBattery(4);
+                nudgeShell();
+              }, 6600);
+
+              schedule(() => {
+                if (myRun !== stepRunId) return;
+                showTyping("Uncle is typing VERY carefully");
+              }, 7500);
 
               schedule(() => {
                 if (myRun !== stepRunId) return;
@@ -2009,12 +2086,12 @@
                   html: `<div class="giant-thumb">👍</div>`
                 });
                 nudgeShell();
-                addSystem("All that typing for one thumb.");
+                addSystem("9 seconds of pure suspense for one thumb.");
                 schedule(() => {
                   if (myRun !== stepRunId) return;
                   goToStep(6);
-                }, 900);
-              }, 5150);
+                }, 950);
+              }, 9300);
             }
           }
         ], "Admin approval required");
@@ -2177,11 +2254,15 @@
 
       // ---------- STEP 8: Clear Greeting with Snow ----------
       function runStep8() {
+        const myRun = stepRunId;
         unreadCount = 0;
         unreadBadge.textContent = "0";
         unreadBadge.style.backgroundColor = "#2f8564";
         startSnow();
         playVictoryChime();
+        schedule(() => {
+          if (myRun === stepRunId || currentStep >= 8) startChristmasSong();
+        }, 550);
 
         const card = document.createElement("div");
         card.className = "photo-card";
@@ -2289,6 +2370,7 @@
       }
 
       function resetGame() {
+        stopChristmasSong();
         taps = 0;
         messagesSurvived = 0;
         unreadCount = 247;
