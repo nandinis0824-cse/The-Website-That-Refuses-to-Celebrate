@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Website That Refuses to Celebrate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8e8e6;
+      --surface: #f4f4f2;
+      --text: #222220;
+      --muted: #6e6e6a;
+      --border: #d0d0cc;
+      --accent-red: #b83b3b;
+      --accent-green: #2d6a4f;
+      --festive-mix: 0%;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-festive: 'Mountains of Christmas', 'Instrument Serif', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.8s ease, color 0.5s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body.dark-mode {
+      background-color: #0e0e0e;
+      color: #e5e5e2;
+    }
+
+    body.finale-mode {
+      background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 45%, #7f1d1d 100%);
+      color: #fffdf7;
+    }
+
+    /* Subtle festive tint progression */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 85% 15%, rgba(184, 59, 59, 0.08), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(45, 106, 79, 0.08), transparent 45%);
+      opacity: var(--festive-opacity, 0);
+      transition: opacity 0.8s ease;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 18px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Mood Meter */
+    .mood-bar-wrap {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.6s ease, border-color 0.6s ease;
+    }
+
+    body.dark-mode .mood-bar-wrap {
+      background: #1a1a1a;
+      border-color: #2c2c2c;
+    }
+
+    body.finale-mode .mood-bar-wrap {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    .mood-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    body.finale-mode .mood-header {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .mood-label {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    body.dark-mode .mood-label { color: #f0f0ec; }
+    body.finale-mode .mood-label { color: #fde68a; }
+
+    .mood-track {
+      width: 100%;
+      height: 8px;
+      background: #dcdcd8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    body.dark-mode .mood-track { background: #2c2c2c; }
+    body.finale-mode .mood-track { background: rgba(255, 255, 255, 0.2); }
+
+    .mood-fill {
+      height: 100%;
+      width: 12%;
+      background: #6e6e6a;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease;
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    /* Grump Mascot */
+    .grump-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .santa-hat {
+      position: relative;
+      width: 68px;
+      height: 44px;
+      margin-bottom: -14px;
+      z-index: 2;
+      transform: rotate(-14deg) translateX(-6px);
+      transition: transform 0.5s ease;
+    }
+
+    .hat-cone {
+      width: 0;
+      height: 0;
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 40px solid #8c8c88;
+      margin: 0 auto;
+      transition: border-bottom-color 0.6s ease;
+    }
+
+    .hat-brim {
+      width: 68px;
+      height: 12px;
+      background: #d8d8d4;
+      border-radius: 999px;
+      margin-top: -4px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .hat-pom {
+      width: 14px;
+      height: 14px;
+      background: #d8d8d4;
+      border-radius: 50%;
+      position: absolute;
+      top: -4px;
+      left: 4px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .grump-face {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #d8d8d4;
+      border: 2px solid #b5b5b0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, background-color 0.6s ease, border-color 0.6s ease;
+    }
+
+    .grump-face.shake {
+      animation: grumpShake 0.35s ease;
+    }
+
+    @keyframes grumpShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-3deg); }
+      75% { transform: translateX(6px) rotate(3deg); }
+    }
+
+    /* Speech Bubble */
+    .bubble {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      max-width: 100%;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      transition: background-color 0.5s ease, border-color 0.5s ease;
+    }
+
+    body.dark-mode .bubble {
+      background: #1a1a1a;
+      border-color: #2c2c2c;
+    }
+
+    body.finale-mode .bubble {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1f2937;
+      border-color: transparent;
+    }
+
+    .bubble::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
+
+    body.dark-mode .bubble::before {
+      border-color: #2c2c2c;
+    }
+
+    body.finale-mode .bubble::before {
+      border-color: transparent;
+    }
+
+    .idle-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 1.2em;
+      text-align: center;
+      font-style: italic;
+    }
+
+    body.finale-mode .idle-note {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Interactive Area */
+    .controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      background: #f9f9f7;
+      border-color: #b0b0aa;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: #2b2b28;
+      color: #ffffff;
+      border-color: #2b2b28;
+    }
+
+    button.primary:hover {
+      background: #3d3d39;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Screen 2: Politeness Slider */
+    .slider-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-green);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    /* Screen 3: Fake 404 */
+    .fake-404 {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .fake-404 h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #8c8c88;
+    }
+
+    .peeking-hat {
+      position: fixed;
+      bottom: -8px;
+      right: 14px;
+      font-size: 2.2rem;
+      cursor: pointer;
+      transform: rotate(-22deg);
+      opacity: 0.75;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      z-index: 30;
+      user-select: none;
+      padding: 8px;
+    }
+
+    .peeking-hat:hover {
+      transform: rotate(-10deg) translateY(-4px);
+      opacity: 1;
+    }
+
+    /* Screen 4: Lights Off Torch */
+    .torch-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background: radial-gradient(circle 110px at var(--tx, 50%) var(--ty, 50%), transparent 0%, rgba(10, 10, 10, 0.97) 100%);
+    }
+
+    .light-switch {
+      position: fixed;
+      z-index: 15;
+      background: #222220;
+      color: #d8d8d4;
+      border: 1px solid #444;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Screen 5: Apology Word Puzzle */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .word-chip {
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .word-chip:hover {
+      background: #f0f0ec;
+    }
+
+    .sentence-slot {
+      width: 100%;
+      min-height: 52px;
+      background: #ffffff;
+      border: 1.5px dashed #b5b5b0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Screen 7: Tiny Greeting */
+    .tiny-greeting {
+      font-size: 0.72rem;
+      color: #8c8c88;
+      letter-spacing: 0.02em;
+      margin: 6px 0;
+    }
+
+    /* Screen 8: Finale */
+    .finale-title {
+      font-family: var(--font-festive);
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      color: #fde68a;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      line-height: 1.15;
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.92rem;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Footer & Skip */
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    body.finale-mode .footer-note {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .skip-corner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
+      z-index: 40;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: default;
+    }
+    .skip-corner:hover {
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+  <button class="skip-corner" id="skipCorner" aria-label="Hidden skip corner"></button>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <main class="app">
+    <!-- Mood Meter -->
+    <section class="mood-bar-wrap" aria-label="Grump Mood Meter">
+      <div class="mood-header">
+        <span>Grump's Mood</span>
+        <span class="mood-label" id="moodLabel">Annoyed</span>
+      </div>
+      <div class="mood-track">
+        <div class="mood-fill" id="moodFill"></div>
+      </div>
+    </section>
+
+    <!-- Main Stage -->
+    <section class="stage">
+      <div class="grump-wrap" id="grumpWrap">
+        <div class="santa-hat" id="santaHat">
+          <div class="hat-pom"></div>
+          <div class="hat-cone" id="hatCone"></div>
+          <div class="hat-brim"></div>
+        </div>
+        <div class="grump-face" id="grumpFace" aria-live="polite">😒</div>
+      </div>
+
+      <div class="bubble" id="speechBubble">
+        No.
+      </div>
+
+      <div class="idle-note" id="idleNote"></div>
+
+      <div class="controls" id="controls"></div>
+    </section>
+
+    <footer class="footer-note" id="footerNote">
+      Clicks: <span id="clickCountDisplay">0</span> · Press <strong>S</strong> (or triple-tap top-right) to skip
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ORIGINAL_TITLE = "The Website That Refuses to Celebrate";
+      const AWAY_TITLE = "come back. actually, don't.";
+
+      let currentScreen = 0;
+      let totalClicks = 0;
+      let idleTimer = null;
+      let cornerTaps = 0;
+      let cornerTapTimer = null;
+
+      // Screen-specific states
+      let s1Clicks = 0;
+      let s2SlipInterval = null;
+      let s5Attempts = 0;
+      let s5Words = [];
+      let s6YesCount = 0;
+      let s6Swapped = false;
+
+      const moodStates = [
+        { label: "Annoyed", pct: 14, color: "#6e6e6a", face: "😒" },
+        { label: "Irritated", pct: 28, color: "#8c6d53", face: "😑" },
+        { label: "Suspicious", pct: 42, color: "#a35c44", face: "🤨" },
+        { label: "In the Dark", pct: 56, color: "#b83b3b", face: "😠" },
+        { label: "Judgmental", pct: 70, color: "#9e3b42", face: "🙄" },
+        { label: "Exhausted", pct: 84, color: "#5c6b57", face: "😩" },
+        { label: "Defeated", pct: 95, color: "#2d6a4f", face: "😮‍💨" },
+        { label: "Fine. Happy?", pct: 100, color: "#2d6a4f", face: "🥳" }
+      ];
+
+      const speechBubble = document.getElementById("speechBubble");
+      const controls = document.getElementById("controls");
+      const grumpFace = document.getElementById("grumpFace");
+      const hatCone = document.getElementById("hatCone");
+      const santaHat = document.getElementById("santaHat");
+      const moodLabel = document.getElementById("moodLabel");
+      const moodFill = document.getElementById("moodFill");
+      const idleNote = document.getElementById("idleNote");
+      const clickCountDisplay = document.getElementById("clickCountDisplay");
+      const skipCorner = document.getElementById("skipCorner");
+      const snowContainer = document.getElementById("snowContainer");
+
+      // Track clicks globally
+      document.addEventListener("click", (e) => {
+        if (e.target.id === "skipCorner") return;
+        totalClicks++;
+        clickCountDisplay.textContent = totalClicks;
+        resetIdleTimer();
+      });
+
+      // Tab title gag
+      document.addEventListener("visibilitychange", () => {
+        document.title = document.hidden ? AWAY_TITLE : ORIGINAL_TITLE;
+      });
+
+      // Skip with S key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "s" || e.key === "S") {
+          if (currentScreen < 7) {
+            nextScreen();
+          }
+        }
+      });
+
+      // Triple-tap corner on mobile
+      skipCorner.addEventListener("click", () => {
+        cornerTaps++;
+        clearTimeout(cornerTapTimer);
+        if (cornerTaps >= 3) {
+          cornerTaps = 0;
+          if (currentScreen < 7) nextScreen();
+        } else {
+          cornerTapTimer = setTimeout(() => {
+            cornerTaps = 0;
+          }, 600);
+        }
+      });
+
+      function resetIdleTimer() {
+        idleNote.textContent = "";
+        clearTimeout(idleTimer);
+        if (currentScreen < 7) {
+          idleTimer = setTimeout(() => {
+            const insults = [
+              "Still here?",
+              "You really have nothing better to do, huh?",
+              "I'm not paying rent for you to stare at me.",
+              "Any day now..."
+            ];
+            idleNote.textContent = insults[Math.floor(Math.random() * insults.length)];
+          }, 5000);
+        }
+      }
+
+      function shakeGrump() {
+        grumpFace.classList.remove("shake");
+        void grumpFace.offsetWidth;
+        grumpFace.classList.add("shake");
+      }
+
+      function updateMood(index) {
+        const state = moodStates[index] || moodStates[0];
+        moodLabel.textContent = state.label;
+        moodFill.style.width = state.pct + "%";
+        moodFill.style.backgroundColor = state.color;
+        grumpFace.textContent = state.face;
+
+        // Gradually add red & green as user progresses
+        const progress = index / 7;
+        document.body.style.setProperty("--festive-opacity", progress.toFixed(2));
+        if (index >= 2) {
+          hatCone.style.borderBottomColor = "#b83b3b";
+        } else {
+          hatCone.style.borderBottomColor = "#8c8c88";
+        }
+        if (index >= 5) {
+          grumpFace.style.borderColor = "#2d6a4f";
+        }
+      }
+
+      function cleanupScreen() {
+        clearInterval(s2SlipInterval);
+        document.body.classList.remove("dark-mode", "finale-mode");
+        const existingHat = document.querySelector(".peeking-hat");
+        if (existingHat) existingHat.remove();
+        const existingTorch = document.querySelector(".torch-overlay");
+        if (existingTorch) existingTorch.remove();
+        const existingSwitch = document.querySelector(".light-switch");
+        if (existingSwitch) existingSwitch.remove();
+        snowContainer.innerHTML = "";
+      }
+
+      function nextScreen() {
+        cleanupScreen();
+        currentScreen++;
+        renderScreen(currentScreen);
+      }
+
+      function renderScreen(index) {
+        controls.innerHTML = "";
+        updateMood(index);
+        resetIdleTimer();
+
+        switch (index) {
+          case 0: renderScreen1(); break;
+          case 1: renderScreen2(); break;
+          case 2: renderScreen3(); break;
+          case 3: renderScreen4(); break;
+          case 4: renderScreen5(); break;
+          case 5: renderScreen6(); break;
+          case 6: renderScreen7(); break;
+          case 7: renderScreen8(); break;
+        }
+      }
+
+      // Screen 1: "No." (Click 3 times as refusals get ruder)
+      function renderScreen1() {
+        s1Clicks = 0;
+        const refusals = [
+          "No.",
+          "I said no. Go away.",
+          "Seriously? Stop clicking that.",
+          "Fine. You're exhausting. Next."
+        ];
+        speechBubble.textContent = refusals[0];
+
+        const btn = document.createElement("button");
+        btn.className = "primary";
+        btn.textContent = "Give me my greeting";
+        btn.addEventListener("click", () => {
+          s1Clicks++;
+          shakeGrump();
+          if (s1Clicks < 3) {
+            speechBubble.textContent = refusals[s1Clicks];
+          } else {
+            nextScreen();
+          }
+        });
+        controls.appendChild(btn);
+      }
+
+      // Screen 2: Say please (Politeness slider that slips back)
+      function renderScreen2() {
+        speechBubble.textContent = "Say 'please' like you mean it. That last click felt rude.";
+
+        const box = document.createElement("div");
+        box.className = "slider-box";
+        box.innerHTML = `
+          <div class="slider-labels">
+            <span>Rude</span>
+            <span id="politeVal">10% sincere</span>
+            <span>Sincere</span>
+          </div>
+          <input type="range" id="politeSlider" min="0" max="100" value="10" />
+        `;
+        controls.appendChild(box);
+
+        const slider = document.getElementById("politeSlider");
+        const politeVal = document.getElementById("politeVal");
+
+        const submitBtn = document.createElement("button");
+        submitBtn.className = "primary";
+        submitBtn.textContent = "Please?";
+        submitBtn.addEventListener("click", () => {
+          if (Number(slider.value) >= 88) {
+            nextScreen();
+          } else {
+            shakeGrump();
+            speechBubble.textContent = "Not sincere enough. Slide it all the way up.";
+          }
+        });
+        controls.appendChild(submitBtn);
+
+        s2SlipInterval = setInterval(() => {
+          const val = Number(slider.value);
+          if (val > 10 && val < 95) {
+            slider.value = Math.max(10, val - 3);
+            politeVal.textContent = slider.value + "% sincere";
+          }
+        }, 120);
+
+        slider.addEventListener("input", () => {
+          politeVal.textContent = slider.value + "% sincere";
+        });
+      }
+
+      // Screen 3: Fake 404 (Click the hat peeking from the corner)
+      function renderScreen3() {
+        speechBubble.innerHTML = `
+          <div class="fake-404">
+            <h1>404</h1>
+            <p>Christmas not found. <em>*ahem*</em></p>
+          </div>
+        `;
+
+        const hint = document.createElement("p");
+        hint.style.fontSize = "0.85rem";
+        hint.style.color = "var(--muted)";
+        hint.textContent = "Nothing to see here. Definitely not hiding in the corner.";
+        controls.appendChild(hint);
+
+        const hat = document.createElement("div");
+        hat.className = "peeking-hat";
+        hat.textContent = "🎅";
+        hat.title = "Hey!";
+        hat.addEventListener("click", () => {
+          nextScreen();
+        });
+        document.body.appendChild(hat);
+      }
+
+      // Screen 4: Lights off (Torch search for switch)
+      function renderScreen4() {
+        document.body.classList.add("dark-mode");
+        speechBubble.textContent = "Lights off to save electricity. Good luck finding the switch.";
+
+        const overlay = document.createElement("div");
+        overlay.className = "torch-overlay";
+        document.body.appendChild(overlay);
+
+        const sw = document.createElement("button");
+        sw.className = "light-switch";
+        sw.textContent = "💡 Switch";
+        const topPct = 25 + Math.random() * 50;
+        const leftPct = 15 + Math.random() * 65;
+        sw.style.top = topPct + "%";
+        sw.style.left = leftPct + "%";
+        sw.addEventListener("click", () => {
+          nextScreen();
+        });
+        document.body.appendChild(sw);
+
+        function moveTorch(x, y) {
+          overlay.style.setProperty("--tx", x + "px");
+          overlay.style.setProperty("--ty", y + "px");
+        }
+
+        const onMouse = (e) => moveTorch(e.clientX, e.clientY);
+        const onTouch = (e) => {
+          if (e.touches[0]) {
+            moveTorch(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        };
+
+        window.addEventListener("mousemove", onMouse);
+        window.addEventListener("touchmove", onTouch, { passive: true });
+      }
+
+      // Screen 5: Apology (Words rearrange into "I am a soggy cookie", submit on 2nd try)
+      function renderScreen5() {
+        s5Attempts = 0;
+        s5Words = [];
+        speechBubble.textContent = "Apologise for disturbing me. Tap the words to build your apology.";
+
+        const slot = document.createElement("div");
+        slot.className = "sentence-slot";
+        slot.textContent = "Tap words below...";
+        controls.appendChild(slot);
+
+        const bank = document.createElement("div");
+        bank.className = "word-bank";
+        const words = ["I", "am", "sorry", "for", "being", "annoying"];
+        words.forEach((w) => {
+          const chip = document.createElement("span");
+          chip.className = "word-chip";
+          chip.textContent = w;
+          chip.addEventListener("click", () => {
+            s5Words.push(w);
+            slot.textContent = s5Words.join(" ");
+          });
+          bank.appendChild(chip);
+        });
+        controls.appendChild(bank);
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+
+        const clearBtn = document.createElement("button");
+        clearBtn.textContent = "Clear";
+        clearBtn.addEventListener("click", () => {
+          s5Words = [];
+          slot.textContent = "Tap words below...";
+        });
+
+        const submitBtn = document.createElement("button");
+        submitBtn.className = "primary";
+        submitBtn.textContent = "Send Apology";
+        submitBtn.addEventListener("click", () => {
+          s5Attempts++;
+          if (s5Attempts === 1) {
+            shakeGrump();
+            slot.textContent = "I am a soggy cookie";
+            speechBubble.textContent = "Oops, my autocorrect fixed it. Try submitting it again.";
+          } else {
+            nextScreen();
+          }
+        });
+
+        btnRow.appendChild(clearBtn);
+        btnRow.appendChild(submitBtn);
+        controls.appendChild(btnRow);
+      }
+
+      // Screen 6: Promise ("Promise not to sing?" Yes/No swap, pick Yes twice)
+      function renderScreen6() {
+        s6YesCount = 0;
+        s6Swapped = false;
+        speechBubble.textContent = "One last thing: do you promise NOT to sing any Christmas carols?";
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "btn-row";
+
+        const btnA = document.createElement("button");
+        const btnB = document.createElement("button");
+
+        function updateLabels() {
+          btnA.textContent = s6Swapped ? "No" : "Yes";
+          btnB.textContent = s6Swapped ? "Yes" : "No";
+          btnA.className = s6Swapped ? "" : "primary";
+          btnB.className = s6Swapped ? "primary" : "";
+        }
+
+        function handleChoice(choiceText) {
+          if (choiceText === "Yes") {
+            s6YesCount++;
+            if (s6YesCount >= 2) {
+              nextScreen();
+            } else {
+              s6Swapped = !s6Swapped;
+              updateLabels();
+              shakeGrump();
+              speechBubble.textContent = "Are you sure? Confirm it one more time.";
+            }
+          } else {
+            shakeGrump();
+            speechBubble.textContent = "Wrong answer. I'm not letting you sing.";
+          }
+        }
+
+        btnA.addEventListener("click", () => handleChoice(btnA.textContent));
+        btnB.addEventListener("click", () => handleChoice(btnB.textContent));
+
+        updateLabels();
+        btnRow.appendChild(btnA);
+        btnRow.appendChild(btnB);
+        controls.appendChild(btnRow);
+      }
+
+      // Screen 7: Tiny Greeting
+      function renderScreen7() {
+        speechBubble.innerHTML = `
+          <div>Fine. Here it is:</div>
+          <div class="tiny-greeting">ok. merry christmas. happy now?</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.className = "primary";
+        btn.textContent = "No, do it properly";
+        btn.addEventListener("click", () => {
+          nextScreen();
+        });
+        controls.appendChild(btn);
+      }
+
+      // Screen 8: Finale
+      function renderScreen8() {
+        document.body.classList.add("finale-mode");
+        santaHat.style.transform = "rotate(0deg) translateX(0)";
+        hatCone.style.borderBottomColor = "#b83b3b";
+
+        speechBubble.innerHTML = `
+          <div class="finale-title">Merry Christmas! 🎄</div>
+          <p style="margin-top: 10px; font-size: 0.95rem;">
+            Okay fine, you win. Have a genuinely great holiday.<br/>
+            <strong>Don't tell anyone I smiled.</strong>
+          </p>
+        `;
+
+        const stats = document.createElement("div");
+        stats.className = "stats-card";
+        stats.innerHTML = `You survived Grump in <strong>${totalClicks}</strong> clicks.`;
+        controls.appendChild(stats);
+
+        const replayBtn = document.createElement("button");
+        replayBtn.textContent = "Bother Grump Again";
+        replayBtn.addEventListener("click", () => {
+          totalClicks = 0;
+          clickCountDisplay.textContent = "0";
+          currentScreen = 0;
+          cleanupScreen();
+          santaHat.style.transform = "rotate(-14deg) translateX(-6px)";
+          renderScreen(0);
+        });
+        controls.appendChild(replayBtn);
+
+        spawnSnow();
+      }
+
+      function spawnSnow() {
+        const flakes = ["❄", "❅", "❆", "·"];
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("div");
+          el.className = "snowflake";
+          el.textContent = flakes[i % flakes.length];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = (0.7 + Math.random() * 0.9) + "rem";
+          el.style.animationDuration = (4 + Math.random() * 5) + "s";
+          el.style.animationDelay = (Math.random() * 4) + "s";
+          snowContainer.appendChild(el);
+        }
+      }
+
+      // Initialize
+      renderScreen(0);
+    })();
+  </script>
+</body>
+</html>
